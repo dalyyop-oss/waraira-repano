@@ -589,7 +589,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     fotosDetalle: [
       "/fotos/rutas/pico-avila-detalle-1.webp",
       "/fotos/rutas/pico-avila-detalle-2.webp",
-      "/fotos/geologia/pico-el-avila.webp",
+      "/fotos/rutas/pico-avila-detalle-3.webp",
     ],
     mapaCoords: "10.5432,-66.8856",
     mapaAccesoCorto: "San Bernardino (Cota Mil) → Papelón → Hotel Humboldt",
@@ -700,7 +700,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     fotosDetalle: [
       "/fotos/rutas/silla-caracas-detalle-1.webp",
       "/fotos/rutas/silla-caracas-detalle-2.webp",
-      "/fotos/geologia/silla-de-caracas.webp",
+      "/fotos/rutas/silla-caracas-detalle-3.webp",
     ],
     mapaCoords: "10.5469,-66.8364",
     mapaAccesoCorto: "Sabas Nieves → Refugio No te apures → Silla de Caracas",
@@ -729,7 +729,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     fotosDetalle: [
       "/fotos/rutas/pico-naiguata-detalle-1.webp",
       "/fotos/rutas/pico-naiguata-detalle-2.webp",
-      "/fotos/geologia/pico-naiguata.webp",
+      "/fotos/rutas/pico-naiguata-detalle-3.webp",
     ],
     mapaCoords: "10.5429,-66.7830",
     mapaAccesoCorto: "La Julia (El Marqués) → Rancho Grande → Pico Naiguatá",

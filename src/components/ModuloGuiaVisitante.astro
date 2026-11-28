@@ -129,7 +129,7 @@ const RUTAS_PARQUE: RutaParque[] = [
     fotosDetalle: [
       "/fotos/rutas/pico-avila-detalle-1.webp",
       "/fotos/rutas/pico-avila-detalle-2.webp",
-      "/fotos/geologia/pico-el-avila.webp",
+      "/fotos/rutas/pico-avila-detalle-3.webp",
     ],
     mapaCoords: "10.5432,-66.8856",
     mapaAccesoCorto: "San Bernardino (Cota Mil) → Papelón → Hotel Humboldt",
@@ -252,7 +252,7 @@ const RUTAS_PARQUE: RutaParque[] = [
     fotosDetalle: [
       "/fotos/rutas/silla-caracas-detalle-1.webp",
       "/fotos/rutas/silla-caracas-detalle-2.webp",
-      "/fotos/geologia/silla-de-caracas.webp",
+      "/fotos/rutas/silla-caracas-detalle-3.webp",
     ],
     mapaCoords: "10.5469,-66.8364",
     mapaAccesoCorto: "Sabas Nieves → Refugio No te apures → Silla de Caracas",
@@ -285,7 +285,7 @@ const RUTAS_PARQUE: RutaParque[] = [
     fotosDetalle: [
       "/fotos/rutas/pico-naiguata-detalle-1.webp",
       "/fotos/rutas/pico-naiguata-detalle-2.webp",
-      "/fotos/geologia/pico-naiguata.webp",
+      "/fotos/rutas/pico-naiguata-detalle-3.webp",
     ],
     mapaCoords: "10.5429,-66.7830",
     mapaAccesoCorto: "La Julia (El Marqués) → Rancho Grande → Pico Naiguatá",
@@ -412,10 +412,24 @@ const RUTAS_PARQUE: RutaParque[] = [
     <!-- ========================================================== -->
     <div class="vista-panel" data-vista="detalle-ruta">
       <img
-        src="/elementos/svg/contenedor-ruta-detalle-base.svg"
+        src="/elementos/svg/contenedor-ruta-primario.svg"
         alt=""
         aria-hidden="true"
-        class="svg-detalle-base"
+        class="svg-detalle-primario"
+        draggable="false"
+      />
+      <img
+        src="/elementos/svg/contenedor-ruta-texto.svg"
+        alt=""
+        aria-hidden="true"
+        class="svg-detalle-texto"
+        draggable="false"
+      />
+      <img
+        src="/elementos/svg/contenedor-ruta-carrusel.svg"
+        alt=""
+        aria-hidden="true"
+        class="svg-detalle-carrusel"
         draggable="false"
       />
 
@@ -475,6 +489,34 @@ const RUTAS_PARQUE: RutaParque[] = [
       </p>
 
       <!-- Pestañas inferiores conectadas (Acceso, Características, Advertencias, Ver mapa) -->
+      <img
+        src="/elementos/svg/contenedor-ruta-tab-corto.svg"
+        alt=""
+        aria-hidden="true"
+        class="svg-detalle-corto corto-acceso"
+        draggable="false"
+      />
+      <img
+        src="/elementos/svg/contenedor-ruta-tab-corto.svg"
+        alt=""
+        aria-hidden="true"
+        class="svg-detalle-corto corto-caracteristicas"
+        draggable="false"
+      />
+      <img
+        src="/elementos/svg/contenedor-ruta-tab-corto.svg"
+        alt=""
+        aria-hidden="true"
+        class="svg-detalle-corto corto-advertencias"
+        draggable="false"
+      />
+      <img
+        src="/elementos/svg/contenedor-ruta-ver-mapa.svg"
+        alt=""
+        aria-hidden="true"
+        class="svg-detalle-ver-mapa"
+        draggable="false"
+      />
       <img
         src="/elementos/svg/contenedor-ruta-tab-acceso.svg"
         alt=""
@@ -1243,7 +1285,7 @@ const RUTAS_PARQUE: RutaParque[] = [
     border-radius: 18px;
     overflow: hidden;
     z-index: 26;
-    background: rgba(255, 255, 255, 0.4);
+    background: transparent;
   }
 
   .foto-ruta-preview {
@@ -1262,7 +1304,7 @@ const RUTAS_PARQUE: RutaParque[] = [
     padding: 0;
     border: none;
     border-radius: 10px 10px 0 0;
-    background-color: #4bae50;
+    background-color: #4caf50;
     color: #ffffff;
     font-family: var(--fuente-principal);
     font-size: 15px;
@@ -1280,12 +1322,34 @@ const RUTAS_PARQUE: RutaParque[] = [
   /* ========================================================== */
   /* VISTA 2: DETALLE DE RUTA                                   */
   /* ========================================================== */
-  .svg-detalle-base {
+  .svg-detalle-primario {
     position: absolute;
     left: 329px;
     top: 119.4px;
     width: 942px;
-    height: 442.57px;
+    height: 179.49px;
+    z-index: 23;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .svg-detalle-texto {
+    position: absolute;
+    left: 373px;
+    top: 259.97px;
+    width: 585px;
+    height: 302px;
+    z-index: 23;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .svg-detalle-carrusel {
+    position: absolute;
+    left: 967px;
+    top: 259.97px;
+    width: 297.47px;
+    height: 299.1px;
     z-index: 23;
     pointer-events: none;
     user-select: none;
@@ -1403,12 +1467,45 @@ const RUTAS_PARQUE: RutaParque[] = [
     z-index: 26;
   }
 
+  .svg-detalle-corto {
+    position: absolute;
+    left: 373px;
+    width: 141px;
+    height: 31px;
+    z-index: 24;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .corto-acceso {
+    top: 410px;
+  }
+
+  .corto-caracteristicas {
+    top: 449.67px;
+  }
+
+  .corto-advertencias {
+    top: 490px;
+  }
+
+  .svg-detalle-ver-mapa {
+    position: absolute;
+    left: 373px;
+    top: 531px;
+    width: 141px;
+    height: 31px;
+    z-index: 25;
+    pointer-events: none;
+    user-select: none;
+  }
+
   .svg-detalle-tab {
     position: absolute;
     left: 373px;
     top: 410px;
     width: 562px;
-    height: 152px;
+    height: 111px;
     z-index: 25;
     pointer-events: none;
     user-select: none;
@@ -1539,7 +1636,7 @@ const RUTAS_PARQUE: RutaParque[] = [
     border-radius: 22px;
     overflow: hidden;
     z-index: 26;
-    background: rgba(255, 255, 255, 0.35);
+    background: transparent;
   }
 
   .foto-ruta-detalle {
