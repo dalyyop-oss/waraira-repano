@@ -748,7 +748,7 @@ const cumbresGeologia = [
 
               <!-- Nombre común y científico centrado debajo de la foto sobre el fondo blanco -->
               <div class="pie-especie-nombre">
-                <strong id="nombre-fauna-comun">Cunaguaro</strong> - <em id="nombre-fauna-cientifico">Leopardus pardalis</em>
+                <strong id="nombre-fauna-comun">Cunaguaro</strong><span id="sep-fauna-nombre"> - </span><em id="nombre-fauna-cientifico">Leopardus pardalis</em>
               </div>
 
               <!-- Pestaña lateral derecha amarilla con los 3 cuadros blancos -->
@@ -883,7 +883,7 @@ const cumbresGeologia = [
   // Base de datos exacta de las 12 pantallas de Fauna (Páginas 29 a 40 del PDF)
   const CATALOGO_FAUNA: Record<
     string,
-    Array<{ comun: string; cientifico: string; foto: string; recorte: string; posicionFoto?: string }>
+    Array<{ comun: string; cientifico: string; foto: string; recorte: string; posicionFoto?: string; pieDosLineas?: boolean }>
   > = {
     mamiferos: [
       {
@@ -953,6 +953,7 @@ const cumbresGeologia = [
         cientifico: "Hyalinobatrachium guairarepanensis",
         foto: "/fotos/fauna/ranita-de-cristal.webp",
         recorte: "/elementos/rana-anfibios-derecha.webp",
+        pieDosLineas: true,
       },
       {
         comun: "Sapo común",
@@ -965,6 +966,7 @@ const cumbresGeologia = [
         cientifico: "Dendropsophus microcephalus",
         foto: "/fotos/fauna/ranita-de-las-bromelias.webp",
         recorte: "/elementos/rana-anfibios-derecha.webp",
+        pieDosLineas: true,
       },
     ],
   };
@@ -1350,7 +1352,9 @@ const cumbresGeologia = [
     // Renderizar especie de Fauna activa
     const imgFauna = contenedor.querySelector("#img-fauna-especie") as HTMLImageElement | null;
     const nomFaunaComun = contenedor.querySelector("#nombre-fauna-comun");
+    const sepFaunaNombre = contenedor.querySelector("#sep-fauna-nombre");
     const nomFaunaCient = contenedor.querySelector("#nombre-fauna-cientifico");
+    const tarjetaFauna = contenedor.querySelector(".subpagina-fauna .tarjeta-especie-ff");
     const recorteFauna = contenedor.querySelector("#recorte-fauna-derecho") as HTMLImageElement | null;
     const btnsFaunaCat = contenedor.querySelectorAll("[data-fauna-cat]");
     const btnsFaunaIdx = contenedor.querySelectorAll("[data-fauna-idx]");
@@ -1367,7 +1371,10 @@ const cumbresGeologia = [
         ++reqFauna,
         () => reqFauna
       );
-      if (nomFaunaComun) nomFaunaComun.textContent = item.comun;
+      const esPieDoble = Boolean(item.pieDosLineas);
+      if (tarjetaFauna) tarjetaFauna.classList.toggle("modo-pie-doble", esPieDoble);
+      if (nomFaunaComun) nomFaunaComun.textContent = esPieDoble ? `${item.comun} -` : item.comun;
+      if (sepFaunaNombre) sepFaunaNombre.innerHTML = esPieDoble ? "<br />" : " - ";
       if (nomFaunaCient) nomFaunaCient.textContent = item.cientifico;
       animarEntradaSuave(contenedor.querySelector(".subpagina-fauna .pie-especie-nombre"), 220, 0.25);
       if (recorteFauna && recorteFauna.getAttribute("src") !== item.recorte) {
@@ -1895,6 +1902,16 @@ const cumbresGeologia = [
   .pie-especie-nombre em {
     font-style: italic;
     font-weight: 400;
+  }
+
+  .tarjeta-especie-ff.modo-pie-doble .marco-foto-especie {
+    height: 150px;
+    background: transparent;
+  }
+
+  .tarjeta-especie-ff.modo-pie-doble .pie-especie-nombre {
+    top: 173px;
+    line-height: 16px;
   }
 
   .tarjeta-derecha-foto {

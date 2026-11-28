@@ -117,7 +117,7 @@ export const SECCIONES_WARAIRA: SeccionConfig[] = [
       },
       {
         id: "inparques",
-        etiqueta: "Inparques",
+        etiqueta: "INPARQUES",
         inactivo: B + "madera-inactiva-inparques.svg",
         activo: B + "madera-activa-inparques.svg",
         mostrarTexto: true,
