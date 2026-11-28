@@ -47,8 +47,8 @@ const RUTAS_PARQUE: RutaParque[] = [
     dificultad: "Media",
     descripcionLineas: [
       "Ruta que asciende al poblado de Galipán, famoso por sus cultivos de",
-      "flores y fresas. Pasa por el área recreativa Los Venados y conecta con el",
-      "Hotel Humboldt y la estación del Teleférico.",
+      "flores y fresas. Pasa por el área recreativa Los Venados y conecta con",
+      "el Hotel Humboldt y la estación del Teleférico.",
     ],
     acceso: [
       { texto: "Cotiza, Av. Peñalver (entre San Bernardino y Cotiza)." },
@@ -328,8 +328,8 @@ const RUTAS_PARQUE: RutaParque[] = [
           cada rincón de forma segura, planificada y emocionante.
         </p>
         <p class="intro-p2">
-          Estas rutas han sido trazadas pensando exclusivamente en los<br />
-          amantes del senderismo.
+          Estas rutas han sido trazadas pensando exclusivamente en<br />
+          los amantes del senderismo.
         </p>
       </div>
     </div>
@@ -748,7 +748,7 @@ const RUTAS_PARQUE: RutaParque[] = [
         let anterior = "";
         while (anterior !== res) {
           anterior = res;
-          res = res.replace(/(^|[\s\u00A0(«¿¡—–-])(la|[aeiouyáéíóú]) +/gi, "$1$2\u00A0");
+          res = res.replace(/(^|[\s\u00A0(«¿¡—–-])(la|el|los|[aeiouyáéíóú]) +/gi, "$1$2\u00A0");
         }
 
         const tokens = res.split(" ");

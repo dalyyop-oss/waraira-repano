@@ -676,7 +676,10 @@ const te = tipografiaEditorial;
         <div class="mv-card-contenido">
           <div class="mv-card-header-tab mv-header-detalle">
             <h2 class="mv-card-titulo-tab" id="mv-titulo-detalle-ruta">
-              {RUTAS_PARQUE_MOVIL[0].nombreDetalle}
+              {RUTAS_PARQUE_MOVIL[0].nombreDetalle.replace(
+                /(^|[\s\u00A0])(la|el|los|[aeiouyáéíóú]) +/gi,
+                "$1$2\u00A0"
+              )}
             </h2>
             <button type="button" class="mv-btn-volver-rutas" id="mv-btn-volver-rutas">
               ← Rutas
@@ -1732,7 +1735,12 @@ const te = tipografiaEditorial;
 
     const renderDetalleMovil = () => {
       const ruta = RUTAS_PARQUE_MOVIL[rutaActivaIdx];
-      if (elDetTitulo) elDetTitulo.textContent = ruta.nombreDetalle;
+      if (elDetTitulo) {
+        elDetTitulo.textContent = ruta.nombreDetalle.replace(
+          /(^|[\s\u00A0])(la|el|los|[aeiouyáéíóú]) +/gi,
+          "$1$2\u00A0"
+        );
+      }
       if (elValDist) elValDist.textContent = ruta.distancia;
       if (elValDistNota) {
         elValDistNota.textContent = ruta.distanciaNota || "";

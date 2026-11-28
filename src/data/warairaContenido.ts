@@ -14,7 +14,7 @@ export type SeccionId =
 
 /**
  * Aplica reglas editoriales españolas sobre un bloque de texto:
- * 1) Une vocales sueltas (a, e, i, o, u), «y» latina y el artículo «la» con espacio duro (\u00A0)
+ * 1) Une vocales sueltas (a, e, i, o, u), «y» latina y los artículos «la», «el» y «los» con espacio duro (\u00A0)
  *    a la palabra siguiente para que jamás queden sueltos en el borde derecho de las banderillas.
  * 2) Une las últimas palabras del párrafo con espacio duro para evitar palabras viudas al final.
  */
@@ -22,13 +22,13 @@ export function tipografiaEditorial(texto: string): string {
   const limpio = String(texto).replace(/[ \t]+/g, " ").trim();
   if (!limpio) return "";
 
-  // Paso 1: pegar vocal suelta, 'y' latina y artículo 'la' a la palabra siguiente (bucle para "o a la")
+  // Paso 1: pegar vocal suelta, 'y' latina y artículos 'la', 'el', 'los' a la palabra siguiente
   let res = limpio;
   let anterior = "";
   while (anterior !== res) {
     anterior = res;
     res = res.replace(
-      /(^|[\s\u00A0(«¿¡—–-])(la|[aeiouyáéíóú]) +/gi,
+      /(^|[\s\u00A0(«¿¡—–-])(la|el|los|[aeiouyáéíóú]) +/gi,
       "$1$2\u00A0"
     );
   }
