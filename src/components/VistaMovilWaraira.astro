@@ -728,23 +728,18 @@ const te = tipografiaEditorial;
                 />
               </div>
               <div class="mv-dots-galeria-col" role="tablist" aria-label="Galería de la ruta">
-                {[0, 1, 2].map((g) => {
-                  const inactivoTemporal = g > 0;
-                  return (
-                    <button
-                      type="button"
-                      class:list={["mv-dot-svg-btn mv-dot-galeria", { activo: g === 0 }]}
-                      data-mv-galeria-idx={String(g)}
-                      aria-label={`Foto ${g + 1} de 3`}
-                      aria-selected={g === 0 ? "true" : "false"}
-                      disabled={inactivoTemporal}
-                      aria-disabled={inactivoTemporal ? "true" : undefined}
-                    >
-                      <img class="mv-dot-activo" src="/elementos/svg/dot-galeria-activo.svg" alt="" draggable="false" />
-                      <img class="mv-dot-inactivo" src="/elementos/svg/dot-galeria-inactivo.svg" alt="" draggable="false" />
-                    </button>
-                  );
-                })}
+                {[0, 1, 2].map((g) => (
+                  <button
+                    type="button"
+                    class:list={["mv-dot-svg-btn mv-dot-galeria", { activo: g === 0 }]}
+                    data-mv-galeria-idx={String(g)}
+                    aria-label={`Foto ${g + 1} de 3`}
+                    aria-selected={g === 0 ? "true" : "false"}
+                  >
+                    <img class="mv-dot-activo" src="/elementos/svg/dot-galeria-activo.svg" alt="" draggable="false" />
+                    <img class="mv-dot-inactivo" src="/elementos/svg/dot-galeria-inactivo.svg" alt="" draggable="false" />
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -1721,7 +1716,9 @@ const te = tipografiaEditorial;
     const renderGaleriaMovil = () => {
       const ruta = RUTAS_PARQUE_MOVIL[rutaActivaIdx];
       btnsGaleria.forEach((b) => {
-        b.classList.toggle("activo", Number(b.dataset.mvGaleriaIdx) === galeriaIdx);
+        const act = Number(b.dataset.mvGaleriaIdx) === galeriaIdx;
+        b.classList.toggle("activo", act);
+        b.setAttribute("aria-selected", act ? "true" : "false");
       });
       const src = ruta.fotosDetalle[galeriaIdx] || ruta.fotosDetalle[0];
       if (imgDetFoto) {
@@ -1787,10 +1784,7 @@ const te = tipografiaEditorial;
     });
     btnsGaleria.forEach((b) => {
       b.addEventListener("click", () => {
-        if (b.disabled) return;
-        const idx = Number(b.dataset.mvGaleriaIdx || 0);
-        if (idx > 0) return;
-        galeriaIdx = idx;
+        galeriaIdx = Number(b.dataset.mvGaleriaIdx || 0);
         renderGaleriaMovil();
       });
     });
@@ -2893,12 +2887,6 @@ const te = tipografiaEditorial;
   .mv-dot-galeria {
     width: 14px;
     height: 14px;
-  }
-
-  .mv-dot-galeria:disabled {
-    cursor: default;
-    opacity: 0.48;
-    pointer-events: none;
   }
 
   .mv-tabs-detalle-grid {

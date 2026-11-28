@@ -599,23 +599,18 @@ const RUTAS_PARQUE: RutaParque[] = [
       </div>
 
       <div class="paginador-galeria" role="tablist" aria-label="Fotografías de la ruta">
-        {[0, 1, 2].map((gIdx) => {
-          const inactivoTemporal = gIdx > 0;
-          return (
-            <button
-              type="button"
-              class:list={["btn-dot-galeria", { activo: gIdx === 0 }]}
-              data-galeria-idx={String(gIdx)}
-              aria-label={`Foto ${gIdx + 1} de 3`}
-              aria-selected={gIdx === 0 ? "true" : "false"}
-              disabled={inactivoTemporal}
-              aria-disabled={inactivoTemporal ? "true" : undefined}
-            >
-              <img class="dot-img-activo" src="/elementos/svg/dot-galeria-activo.svg" alt="" draggable="false" />
-              <img class="dot-img-inactivo" src="/elementos/svg/dot-galeria-inactivo.svg" alt="" draggable="false" />
-            </button>
-          );
-        })}
+        {[0, 1, 2].map((gIdx) => (
+          <button
+            type="button"
+            class:list={["btn-dot-galeria", { activo: gIdx === 0 }]}
+            data-galeria-idx={String(gIdx)}
+            aria-label={`Foto ${gIdx + 1} de 3`}
+            aria-selected={gIdx === 0 ? "true" : "false"}
+          >
+            <img class="dot-img-activo" src="/elementos/svg/dot-galeria-activo.svg" alt="" draggable="false" />
+            <img class="dot-img-inactivo" src="/elementos/svg/dot-galeria-inactivo.svg" alt="" draggable="false" />
+          </button>
+        ))}
       </div>
     </div>
 
@@ -933,10 +928,7 @@ const RUTAS_PARQUE: RutaParque[] = [
 
       dotsGaleria.forEach((btn) => {
         btn.addEventListener("click", () => {
-          if (btn.disabled) return;
-          const idx = Number(btn.getAttribute("data-galeria-idx") || "0");
-          if (idx > 0) return;
-          galeriaIdxActual = idx;
+          galeriaIdxActual = Number(btn.getAttribute("data-galeria-idx") || "0");
           renderGaleriaDetalle();
         });
       });
@@ -1692,12 +1684,6 @@ const RUTAS_PARQUE: RutaParque[] = [
 
   .btn-dot-galeria.activo .dot-img-inactivo {
     opacity: 0;
-  }
-
-  .btn-dot-galeria:disabled {
-    cursor: default;
-    opacity: 0.48;
-    pointer-events: none;
   }
 
   /* ========================================================== */
