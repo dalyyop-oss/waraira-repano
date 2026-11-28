@@ -2,6 +2,7 @@
 import EstructuraCuadrados from "./EstructuraCuadrados.astro";
 import Techo from "./Techo.astro";
 import CabezalVertical, { type ItemLetrero } from "./CabezalVertical.astro";
+import { tipografiaEditorial } from "../data/warairaContenido";
 
 const itemsMenuGuia: ItemLetrero[] = [
   {
@@ -110,9 +111,9 @@ const RUTAS_PARQUE: RutaParque[] = [
     dificultad: "Media",
     descripcionLineas: [
       "El Pico El Ávila se identifica con facilidad desde Caracas gracias al icónico",
-      "Hotel Humboldt. Durante el ascenso, se aprecian vistas panorámicas de la",
-      "ciudad y se observan los cambios de vegetación, que van desde la sabana",
-      "hasta el subpáramo, reflejando los distintos pisos altitudinales.",
+      "Hotel Humboldt. Durante el ascenso, se aprecian vistas panorámicas de",
+      "la ciudad y se observan los cambios de vegetación, que van desde",
+      "la sabana hasta el subpáramo, reflejando los distintos pisos altitudinales.",
     ],
     acceso: [
       { texto: "Entrada por Sendero San Bernardino - Humboldt, detrás del Hotel Ávila (Cota Mil)." },
@@ -322,9 +323,9 @@ const RUTAS_PARQUE: RutaParque[] = [
       <div class="texto-intro-guia">
         <p class="intro-p1">
           El Parque Nacional Waraira Repano te espera con caminos<br />
-          llenos de historia, vegetación única y paisajes inolvidables. La<br />
-          Guía al Visitante es tu herramienta definitiva para explorar cada<br />
-          rincón de forma segura, planificada y emocionante.
+          llenos de historia, vegetación única y paisajes inolvidables.<br />
+          La Guía al Visitante es tu herramienta definitiva para explorar<br />
+          cada rincón de forma segura, planificada y emocionante.
         </p>
         <p class="intro-p2">
           Estas rutas han sido trazadas pensando exclusivamente en los<br />
@@ -581,8 +582,8 @@ const RUTAS_PARQUE: RutaParque[] = [
           <li>
             <span class="bullet-punto" aria-hidden="true">•</span>
             <span class="bullet-contenido">
-              {b.prefix && <strong>{b.prefix} </strong>}
-              {b.texto}
+              {b.prefix && <strong>{tipografiaEditorial(b.prefix)} </strong>}
+              {tipografiaEditorial(b.texto)}
             </span>
           </li>
         ))}
@@ -739,6 +740,37 @@ const RUTAS_PARQUE: RutaParque[] = [
           .replace(/"/g, "&quot;");
       }
 
+      function aplicarTipografiaEditorial(texto) {
+        const limpio = String(texto).replace(/[ \t]+/g, " ").trim();
+        if (!limpio) return "";
+
+        let res = limpio;
+        let anterior = "";
+        while (anterior !== res) {
+          anterior = res;
+          res = res.replace(/(^|[\s\u00A0(«¿¡—–-])(la|[aeiouyáéíóú]) +/gi, "$1$2\u00A0");
+        }
+
+        const tokens = res.split(" ");
+        if (tokens.length >= 2) {
+          const ultima = tokens[tokens.length - 1];
+          const penultima = tokens[tokens.length - 2];
+          if (penultima.length + 1 + ultima.length <= 26) {
+            let cierre = `${penultima}\u00A0${ultima}`;
+            const sinPuntuacion = penultima.replace(/[.,;:!?«»()"\u00A0]/g, "");
+            if (tokens.length >= 3 && sinPuntuacion.length <= 3) {
+              const antepenultima = tokens[tokens.length - 3];
+              if (antepenultima.length + 1 + cierre.length <= 28) {
+                cierre = `${antepenultima}\u00A0${cierre}`;
+                return [...tokens.slice(0, -3), cierre].join(" ");
+              }
+            }
+            return [...tokens.slice(0, -2), cierre].join(" ");
+          }
+        }
+        return res;
+      }
+
       function renderLista() {
         dotsPagina.forEach((btn) => {
           const esAct = btn.getAttribute("data-pag-rutas") === String(pagActual);
@@ -770,8 +802,10 @@ const RUTAS_PARQUE: RutaParque[] = [
         if (!listaBullets) return;
         listaBullets.innerHTML = items
           .map((item) => {
-            const pref = item.prefix ? `<strong>${escaparHtml(item.prefix)}</strong> ` : "";
-            return `<li><span class="bullet-punto" aria-hidden="true">•</span><span class="bullet-contenido">${pref}${escaparHtml(item.texto)}</span></li>`;
+            const pref = item.prefix
+              ? `<strong>${escaparHtml(aplicarTipografiaEditorial(item.prefix))}</strong> `
+              : "";
+            return `<li><span class="bullet-punto" aria-hidden="true">•</span><span class="bullet-contenido">${pref}${escaparHtml(aplicarTipografiaEditorial(item.texto))}</span></li>`;
           })
           .join("");
         if (animar) {

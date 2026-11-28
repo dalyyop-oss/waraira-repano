@@ -14,21 +14,21 @@ export type SeccionId =
 
 /**
  * Aplica reglas editoriales españolas sobre un bloque de texto:
- * 1) Une vocales sueltas (a, e, i, o, u) e «y» latina con espacio duro (\u00A0) a la palabra siguiente
- *    para que jamás queden sueltas en el borde derecho de las banderillas.
+ * 1) Une vocales sueltas (a, e, i, o, u), «y» latina y el artículo «la» con espacio duro (\u00A0)
+ *    a la palabra siguiente para que jamás queden sueltos en el borde derecho de las banderillas.
  * 2) Une las últimas palabras del párrafo con espacio duro para evitar palabras viudas al final.
  */
 export function tipografiaEditorial(texto: string): string {
   const limpio = String(texto).replace(/[ \t]+/g, " ").trim();
   if (!limpio) return "";
 
-  // Paso 1: pegar toda vocal suelta o 'y' latina a la palabra siguiente (bucle para casos como "o a pie")
+  // Paso 1: pegar vocal suelta, 'y' latina y artículo 'la' a la palabra siguiente (bucle para "o a la")
   let res = limpio;
   let anterior = "";
   while (anterior !== res) {
     anterior = res;
     res = res.replace(
-      /(^|[\s\u00A0(«¿¡—–-])([aeiouyáéíóúAEIOUYÁÉÍÓÚ]) +/g,
+      /(^|[\s\u00A0(«¿¡—–-])(la|[aeiouyáéíóú]) +/gi,
       "$1$2\u00A0"
     );
   }
