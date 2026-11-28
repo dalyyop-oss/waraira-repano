@@ -1016,7 +1016,7 @@ export const NORMATIVA_SECCIONES_MOVIL = {
     lead: "El acceso responsable comienza con la planificación.",
     paginas: [
       [
-        "Respetar los horarios establecidos para el ascenso y descenso, a partir de 6:00 a.m. hasta 5:00 p.m.",
+        "Respetar los horarios establecidos para el ascenso y descenso, a partir de 6:00\u00A0a.m. hasta 5:00\u00A0p.m.",
         "Contar con permisos y cumplir los requisitos obligatorios para acampar.",
         "Cumplir con las normas de uso en instalaciones específicas, como el teleférico y las áreas recreativas.",
         "Se prohibe hacer recorridos en motocicletas por los caminos peatonales del Parque Nacional.",
