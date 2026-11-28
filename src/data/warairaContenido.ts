@@ -634,7 +634,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     acceso: [{ texto: "Sector Quintero / Sebucán, este de Caracas." }],
     caracteristicas: [
       { prefix: "Puesto de guardaparques:", texto: "Cachimbo." },
-      { prefix: "Punto de hidratación:", texto: "Cascada Quintero / Qda. Quintero." },
+      { prefix: "Punto de hidratación:", texto: "Cascada Quintero / Quebrada Quintero." },
     ],
     advertencias: [
       { texto: "Sendero poco señalizado en tramos." },
