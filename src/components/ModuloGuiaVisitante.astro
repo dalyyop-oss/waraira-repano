@@ -28,6 +28,7 @@ interface RutaParque {
   tiempo: string;
   dificultad: "Media" | "Alta";
   descripcionLineas: string[];
+  descripcionParrafos?: string[][];
   acceso: BulletItem[];
   caracteristicas: BulletItem[];
   advertencias: BulletItem[];
@@ -83,6 +84,16 @@ const RUTAS_PARQUE: RutaParque[] = [
       "con el puerto de La Guaira.",
       "Es un camino empedrado original que pasa por las ruinas de los fortines",
       "Castillo Negro y Castillo Blanco, patrimonio histórico de Venezuela.",
+    ],
+    descripcionParrafos: [
+      [
+        "Ruta histórica colonial construida en el siglo XVIII para conectar Caracas",
+        "con el puerto de La Guaira.",
+      ],
+      [
+        "Es un camino empedrado original que pasa por las ruinas de los fortines",
+        "Castillo Negro y Castillo Blanco, patrimonio histórico de Venezuela.",
+      ],
     ],
     acceso: [{ texto: "Puerta Caracas, sector La Pastora." }],
     caracteristicas: [
@@ -480,14 +491,16 @@ const RUTAS_PARQUE: RutaParque[] = [
       <span class="valor-metrica valor-dificultad">{RUTAS_PARQUE[0].dificultad}</span>
 
       <!-- Descripción principal de la ruta -->
-      <p class="descripcion-detalle-ruta">
-        {RUTAS_PARQUE[0].descripcionLineas.map((linea, i) => (
-          <>
-            {linea}
-            {i < RUTAS_PARQUE[0].descripcionLineas.length - 1 && <br />}
-          </>
-        ))}
-      </p>
+      <div class="descripcion-detalle-ruta">
+        <p>
+          {RUTAS_PARQUE[0].descripcionLineas.map((linea, i) => (
+            <>
+              {linea}
+              {i < RUTAS_PARQUE[0].descripcionLineas.length - 1 && <br />}
+            </>
+          ))}
+        </p>
+      </div>
 
       <!-- Pestañas inferiores conectadas (Acceso, Características, Advertencias, Ver mapa) -->
       <img
@@ -859,7 +872,13 @@ const RUTAS_PARQUE: RutaParque[] = [
           ic.classList.toggle("activa", ic.getAttribute("data-icono-dif") === ruta.dificultad);
         });
         if (elDescripcion) {
-          elDescripcion.innerHTML = ruta.descripcionLineas.map(escaparHtml).join("<br />");
+          if (ruta.descripcionParrafos && ruta.descripcionParrafos.length > 0) {
+            elDescripcion.innerHTML = ruta.descripcionParrafos
+              .map((parr) => `<p>${parr.map(escaparHtml).join("<br />")}</p>`)
+              .join("");
+          } else {
+            elDescripcion.innerHTML = `<p>${ruta.descripcionLineas.map(escaparHtml).join("<br />")}</p>`;
+          }
         }
         renderDetalleTabs();
         renderGaleriaDetalle();
@@ -1490,6 +1509,14 @@ const RUTAS_PARQUE: RutaParque[] = [
     line-height: 20px;
     color: #254226;
     z-index: 26;
+  }
+
+  :global(.modulo-guia-visitante .descripcion-detalle-ruta p) {
+    margin: 0;
+  }
+
+  :global(.modulo-guia-visitante .descripcion-detalle-ruta p + p) {
+    margin-top: 12px;
   }
 
   .svg-detalle-corto {

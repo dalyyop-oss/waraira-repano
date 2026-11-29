@@ -546,7 +546,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     tiempo: "3 a 4 horas",
     dificultad: "Media",
     descripcion:
-      "Ruta histórica colonial construida en el siglo XVIII para conectar Caracas con el puerto de La Guaira. Es un camino empedrado original que pasa por las ruinas de los fortines Castillo Negro y Castillo Blanco, patrimonio histórico de Venezuela.",
+      "Ruta histórica colonial construida en el siglo XVIII para conectar Caracas con el puerto de La Guaira.\n\nEs un camino empedrado original que pasa por las ruinas de los fortines Castillo Negro y Castillo Blanco, patrimonio histórico de Venezuela.",
     acceso: [{ texto: "Puerta Caracas, sector La Pastora." }],
     caracteristicas: [
       { prefix: "Puesto de guardaparques:", texto: "Puerta de Caracas / Quenepe." },

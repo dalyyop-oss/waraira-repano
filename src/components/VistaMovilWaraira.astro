@@ -716,9 +716,9 @@ const te = tipografiaEditorial;
               </div>
             </div>
 
-            <p id="mv-desc-detalle-ruta" class="mv-mt-12 mv-prose">
-              {te(RUTAS_PARQUE_MOVIL[0].descripcion)}
-            </p>
+            <div id="mv-desc-detalle-ruta" class="mv-mt-12">
+              <p class="mv-prose">{te(RUTAS_PARQUE_MOVIL[0].descripcion)}</p>
+            </div>
 
             <!-- Galería 3 fotos con dot-galeria-*.svg reales -->
             <div class="mv-especie-fila-foto mv-mt-12">
@@ -1753,7 +1753,15 @@ const te = tipografiaEditorial;
             ? "/elementos/svg/icono-ruta-dificultad-alta.svg"
             : "/elementos/svg/icono-ruta-dificultad-media.svg";
       }
-      if (elDetDesc) elDetDesc.textContent = tipografiaEditorial(ruta.descripcion);
+      if (elDetDesc) {
+        elDetDesc.innerHTML = "";
+        ruta.descripcion.split(/\n\n+/).forEach((parr, pIdx) => {
+          const p = document.createElement("p");
+          p.className = pIdx === 0 ? "mv-prose" : "mv-mt-12 mv-prose";
+          p.textContent = tipografiaEditorial(parr);
+          elDetDesc.appendChild(p);
+        });
+      }
       btnsDetTab.forEach((b) => {
         const act = b.dataset.mvDetalleTab === tabDetalle;
         b.classList.toggle("activa", act);
@@ -2503,6 +2511,18 @@ const te = tipografiaEditorial;
   }
 
   .mv-mt-12 {
+    margin-top: 12px;
+  }
+
+  :global(#mv-desc-detalle-ruta p) {
+    margin: 0;
+    text-align: left;
+    text-wrap: pretty;
+    hyphens: none;
+    overflow-wrap: break-word;
+  }
+
+  :global(#mv-desc-detalle-ruta p + p) {
     margin-top: 12px;
   }
 
