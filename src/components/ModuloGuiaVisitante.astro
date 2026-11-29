@@ -1240,40 +1240,39 @@ const RUTAS_PARQUE: RutaParque[] = [
     user-select: none;
     opacity: 0;
     visibility: hidden;
-    transition:
-      opacity var(--dur-elemento, 0.26s) var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1)),
-      visibility 0s linear var(--dur-elemento, 0.26s);
+    transition: none;
   }
 
   .svg-rutas-lista.activa {
     opacity: 1;
     visibility: visible;
-    transition:
-      opacity var(--dur-elemento, 0.26s) var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1)),
-      visibility 0s linear 0s;
+    transition: none;
   }
 
   .lista-botones-rutas {
     position: absolute;
-    left: 367px;
-    top: 311px;
-    width: 254px;
-    height: 221px;
+    left: 367.27px;
+    top: 310.03px;
+    width: 252.45px;
+    height: 220px;
     z-index: 27;
   }
 
   .btn-ruta-item {
     position: absolute;
     left: 0;
-    width: 254px;
+    width: 252.45px;
     height: 44.3px;
-    padding: 0 12px 0 19px;
+    padding: 0 8px;
     border: none;
     background: transparent;
-    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     font-family: var(--fuente-principal);
     font-size: 20px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 24px;
     color: #4caf50;
     cursor: pointer;
@@ -1285,13 +1284,13 @@ const RUTAS_PARQUE: RutaParque[] = [
     top: 0;
   }
   .btn-ruta-item[data-lista-pos="1"] {
-    top: 58.4px;
+    top: 58.57px;
   }
   .btn-ruta-item[data-lista-pos="2"] {
-    top: 116.8px;
+    top: 117.13px;
   }
   .btn-ruta-item[data-lista-pos="3"] {
-    top: 175.2px;
+    top: 175.7px;
   }
 
   .btn-ruta-item.activo {
@@ -1324,7 +1323,7 @@ const RUTAS_PARQUE: RutaParque[] = [
   .btn-ver-ruta {
     position: absolute;
     left: 679px;
-    top: 501.5px;
+    top: 502.4px;
     width: 85.5px;
     height: 27.6px;
     padding: 0;
