@@ -27,6 +27,14 @@ const { seccionInicial = "quienes-somos" } = Astro.props;
 const configInicial =
   SECCIONES_WARAIRA.find((s) => s.id === seccionInicial) || SECCIONES_WARAIRA[0];
 const te = tipografiaEditorial;
+
+const MADERA_DATOS_POR_SEC: Record<SeccionId, string> = {
+  "quienes-somos": "/elementos/botones/madera-activa-datos-naranja.svg",
+  "patrimonio-natural": "/elementos/botones/madera-activa-datos-amarillo.svg",
+  "guia-visitante": "/elementos/botones/madera-activa-datos-verde.svg",
+  emergencias: "/elementos/botones/madera-activa-datos-turquesa.svg",
+  normativa: "/elementos/botones/madera-activa-datos-morado.svg",
+};
 ---
 
 <div
@@ -164,6 +172,47 @@ const te = tipografiaEditorial;
                 )}
               </button>
             ))}
+            <button
+              type="button"
+              class="mv-madera-btn con-texto mv-btn-madera-creditos"
+              data-mv-creditos-toggle
+              aria-expanded="false"
+              aria-label="Proyecto de grado (2026) — Datos institucionales y créditos"
+            >
+              <img
+                class="mv-madera-img-reposo"
+                src="/elementos/botones/madera-inactiva-datos-base.svg"
+                alt=""
+                draggable="false"
+              />
+              <img
+                class="mv-madera-img-activa"
+                src={MADERA_DATOS_POR_SEC[sec.id]}
+                alt=""
+                draggable="false"
+              />
+              <svg
+                class="mv-icono-info-tabla"
+                viewBox="0 0 171.19 29.76"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <g transform="translate(0.505 -1.28)">
+                  <ellipse cx="85" cy="10.75" rx="1.54" ry="1.43" fill="currentColor"></ellipse>
+                  <path
+                    d="M87.27,21.88c.02.1-.02.2-.11.25-.31.17-1.07.52-1.92.52h-.13c-.58,0-1.13-.27-1.49-.73h0c-.31-.4-.44-.91-.37-1.41.23-1.59.72-5.08.78-5.54.08-.6.03-1-.34-1-.28,0-.97.19-1.3.28-.1.03-.21-.02-.26-.12h0c-.05-.1-.01-.22.08-.28.32-.2,1.11-.61,2.3-.61,1.57,0,1.76,1.17,1.64,2.17-.1.84-.6,4.01-.76,5.01-.06.35.03.7.25.98.24.3.65.53,1.36.31.12-.04.26.04.28.16h0Z"
+                    fill="currentColor"></path>
+                  <circle
+                    cx="85.09"
+                    cy="16.16"
+                    r="10"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-miterlimit="10"
+                    stroke-width="2"></circle>
+                </g>
+              </svg>
+            </button>
           </div>
         ))}
       </nav>
@@ -1230,6 +1279,74 @@ const te = tipografiaEditorial;
       </footer>
     </div>
   </div>
+
+  <!-- Ventana emergente Proyecto de grado (2026) móvil -->
+  <div
+    class="mv-creditos-overlay"
+    id="mv-modal-creditos"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="mv-creditos-titulo"
+  >
+    <div class="mv-creditos-ventana">
+      <div class="mv-creditos-top-row">
+        <div class="mv-creditos-tab">
+          <h2 id="mv-creditos-titulo">Proyecto de grado (2026)</h2>
+        </div>
+        <div class="mv-creditos-notch">
+          <button
+            type="button"
+            class="mv-creditos-salir"
+            data-mv-creditos-cerrar
+            aria-label="Cerrar ventana de datos"
+          >
+            <span>x</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mv-creditos-arco"></div>
+
+      <div class="mv-creditos-grid">
+        <div class="mv-creditos-card">
+          <img
+            src="/elementos/svg/logo-inparques.svg"
+            alt="Logotipo oficial de INPARQUES"
+            class="mv-creditos-logo-inparques"
+            draggable="false"
+          />
+          <div class="mv-creditos-info">
+            <p>
+              Dirección: F5R7+2M7,<br />
+              Caracas 1071, Distrito Capital.
+            </p>
+            <p class="mv-creditos-mt">0212-2732715</p>
+          </div>
+        </div>
+
+        <div class="mv-creditos-card">
+          <img
+            src="/elementos/svg/logo-instituto-darias.svg"
+            alt="Logotipo Instituto de Diseño Darias"
+            class="mv-creditos-logo-darias"
+            draggable="false"
+          />
+          <div class="mv-creditos-info">
+            <p class="mv-creditos-bold">Diseño gráfico:</p>
+            <p class="mv-creditos-mt">
+              Dalianyela Torres<br />
+              +58 4261553759
+            </p>
+            <p class="mv-creditos-bold mv-creditos-mt">Asesores Gráficos:</p>
+            <p class="mv-creditos-mt">
+              Luis Esteves<br />
+              Yessica Silvio
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1313,7 +1430,49 @@ const te = tipografiaEditorial;
       r.fotosDetalle.forEach((f) => precargarImg(f));
     });
 
+    const modalCreditos = root.querySelector<HTMLElement>("#mv-modal-creditos");
+    const btnsCreditosToggle = root.querySelectorAll<HTMLButtonElement>("[data-mv-creditos-toggle]");
+    const btnsCreditosCerrar = root.querySelectorAll<HTMLButtonElement>("[data-mv-creditos-cerrar]");
+
+    const setCreditosMovil = (abierto: boolean) => {
+      root.classList.toggle("mv-creditos-abierto", abierto);
+      modalCreditos?.classList.toggle("abierto", abierto);
+      const secActual = root.dataset.seccionActiva || "quienes-somos";
+      btnsCreditosToggle.forEach((b) => {
+        const pertenece = b.closest(".mv-grupo-maderas")?.getAttribute("data-mv-maderas-sec") === secActual;
+        const activa = abierto && pertenece;
+        b.classList.toggle("activa", activa);
+        b.setAttribute("aria-expanded", activa ? "true" : "false");
+        if (activa) {
+          b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
+    };
+
+    btnsCreditosToggle.forEach((b) => {
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setCreditosMovil(!root.classList.contains("mv-creditos-abierto"));
+      });
+    });
+
+    btnsCreditosCerrar.forEach((b) => {
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setCreditosMovil(false);
+      });
+    });
+
+    modalCreditos?.addEventListener("click", (e) => {
+      if (e.target === modalCreditos) {
+        setCreditosMovil(false);
+      }
+    });
+
     function activarVistaEnSeccion(secId: string, vistaId: string, fondoCustom?: string) {
+      if (root.classList.contains("mv-creditos-abierto")) {
+        setCreditosMovil(false);
+      }
       const secEl = root.querySelector<HTMLElement>(`.mv-seccion[data-mv-seccion="${secId}"]`);
       if (!secEl) return;
 
@@ -1331,7 +1490,7 @@ const te = tipografiaEditorial;
       const madTarget = vistaId === "detalle-ruta" ? "rutas-parque" : vistaId;
       const grupo = root.querySelector(`.mv-grupo-maderas[data-mv-maderas-sec="${secId}"]`);
       if (grupo) {
-        grupo.querySelectorAll<HTMLButtonElement>(".mv-madera-btn").forEach((b) => {
+        grupo.querySelectorAll<HTMLButtonElement>(".mv-madera-btn[data-mv-vista-target]").forEach((b) => {
           const activa = b.dataset.mvVistaTarget === madTarget;
           b.classList.toggle("activa", activa);
           if (activa) {
@@ -1347,6 +1506,9 @@ const te = tipografiaEditorial;
     }
 
     function cambiarSeccionMovil(secId: string, propagar = true) {
+      if (root.classList.contains("mv-creditos-abierto")) {
+        setCreditosMovil(false);
+      }
       const tab = Array.from(tabsTecho).find((t) => t.dataset.mvSec === secId);
       if (!tab) return;
 
@@ -1416,7 +1578,7 @@ const te = tipografiaEditorial;
 
     gruposMaderas.forEach((grupo) => {
       const secId = grupo.dataset.mvMaderasSec || "quienes-somos";
-      grupo.querySelectorAll<HTMLButtonElement>(".mv-madera-btn").forEach((btn) => {
+      grupo.querySelectorAll<HTMLButtonElement>(".mv-madera-btn[data-mv-vista-target]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const destino = btn.dataset.mvVistaTarget || "intro";
           activarVistaEnSeccion(secId, destino, btn.dataset.mvVistaBg);
@@ -3240,5 +3402,195 @@ const te = tipografiaEditorial;
     color: #ffffff;
     text-decoration: none;
     font-weight: 700;
+  }
+
+  /* Icono (i) en maderita móvil y ventana Proyecto de grado (2026) */
+  .mv-icono-info-tabla {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    color: #a6a59d;
+    z-index: 2;
+    pointer-events: none;
+    transition: color 0.24s ease, opacity 0.24s ease;
+  }
+
+  .mv-btn-madera-creditos.activa .mv-icono-info-tabla {
+    opacity: 0;
+  }
+
+  .vista-movil-waraira.mv-creditos-abierto .mv-madera-btn[data-mv-vista-target].activa .mv-madera-img-activa {
+    opacity: 0;
+  }
+
+  .vista-movil-waraira.mv-creditos-abierto .mv-madera-btn[data-mv-vista-target].activa .mv-madera-img-reposo {
+    opacity: 1;
+  }
+
+  .vista-movil-waraira.mv-creditos-abierto .mv-madera-btn[data-mv-vista-target].activa .mv-madera-texto {
+    color: #a6a59d;
+  }
+
+  .vista-movil-waraira.mv-creditos-abierto .mv-contenido {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+
+  .mv-header {
+    position: relative;
+    z-index: 50;
+  }
+
+  .mv-creditos-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    padding: 122px 14px 28px;
+    background: rgba(0, 0, 0, 0.24);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.28s var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0s linear 0.28s;
+  }
+
+  .mv-creditos-overlay.abierto {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 0.28s var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0s linear 0s;
+  }
+
+  .mv-creditos-ventana {
+    width: 100%;
+    max-width: 440px;
+    transform: translateY(8px);
+    transition: transform 0.28s var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .mv-creditos-overlay.abierto .mv-creditos-ventana {
+    transform: translateY(0);
+  }
+
+  .mv-creditos-top-row {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    background: var(--mv-tema, #ff8f00);
+    border-radius: 18px 18px 0 0;
+    padding: 12px 10px 0 18px;
+    width: 88%;
+  }
+
+  .mv-creditos-tab {
+    padding-bottom: 11px;
+  }
+
+  .mv-creditos-tab h2 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .mv-creditos-notch {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(4px);
+    border-radius: 9px 9px 0 0;
+    padding: 5px 6px 0;
+    margin-left: 8px;
+    flex-shrink: 0;
+  }
+
+  .mv-creditos-salir {
+    width: 58px;
+    height: 22px;
+    border: none;
+    border-radius: 6px;
+    background: var(--mv-tema, #ff8f00);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .mv-creditos-salir span {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    margin-top: -2px;
+  }
+
+  .mv-creditos-arco {
+    height: 26px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(4px);
+    border-radius: 0 16px 14px 14px;
+    margin-bottom: -8px;
+  }
+
+  .mv-creditos-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 8px;
+  }
+
+  .mv-creditos-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #254226;
+  }
+
+  .mv-creditos-logo-inparques {
+    width: 68px;
+    height: 78px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .mv-creditos-logo-darias {
+    width: 72px;
+    height: 64px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .mv-creditos-info {
+    font-size: 13px;
+    line-height: 1.28;
+    color: #254226;
+  }
+
+  .mv-creditos-info p {
+    margin: 0;
+  }
+
+  .mv-creditos-bold {
+    font-weight: 700;
+  }
+
+  .mv-creditos-mt {
+    margin-top: 8px !important;
   }
 </style>

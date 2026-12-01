@@ -1,0 +1,364 @@
+---
+export interface Props {
+  tema: "naranja" | "amarillo" | "verde" | "turquesa" | "morado";
+}
+
+const { tema = "naranja" } = Astro.props;
+
+const COLOR_POR_TEMA: Record<Props["tema"], string> = {
+  naranja: "#ff8f00",
+  amarillo: "#eac00f",
+  verde: "#4caf50",
+  turquesa: "#26a69a",
+  morado: "#6857a1",
+};
+
+const colorTema = COLOR_POR_TEMA[tema];
+const maderaActivaSrc = `/elementos/botones/madera-activa-datos-${tema}.svg`;
+---
+
+<!-- Velo oscuro traslúcido sobre fondo, cabezal y recortes naturales al abrir la ventana -->
+<div class="capa-velo-creditos" aria-hidden="true"></div>
+
+<!-- Maderita (i) activa sin velo cuando la ventana de créditos está abierta -->
+<button
+  type="button"
+  class="vc-madera-activa-top"
+  data-creditos-cerrar
+  aria-label="Cerrar ventana Proyecto de grado (2026)"
+>
+  <img src={maderaActivaSrc} alt="" draggable="false" />
+</button>
+
+<!-- Ventana emergente Proyecto de grado (2026) (709.3 × 314.98 en x=330, y=135) -->
+<div
+  class="ventana-creditos-desktop"
+  style={`--color-creditos-tema: ${colorTema};`}
+  role="dialog"
+  aria-modal="false"
+  aria-label="Proyecto de grado (2026) — Datos institucionales y créditos"
+>
+  <!-- Contenedor traslúcido, tarjetas inferiores, logos vectoriales y dirección delineada -->
+  <img
+    src="/elementos/svg/ventana-datos-base.svg"
+    alt=""
+    aria-hidden="true"
+    class="vc-svg-base"
+    draggable="false"
+  />
+
+  <!-- Pestaña superior del color activo del módulo -->
+  <svg
+    class="vc-svg-pestana"
+    viewBox="0 0 709.3 314.98"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M407.28,24.28v31.89h-8v-13.19c0-5.51-4.47-9.98-9.98-9.98h-80.04c-5.51,0-9.98,4.47-9.98,9.98v13.21H24.43c-.42,0-.83.01-1.24.03-.08,0-.16.01-.24.01-.11,0-.22.01-.33.02-.42.01-.84.04-1.25.07-.34.04-.67.07-1,.1-1.32.15-2.6.37-3.84.65h-.01c-.23.05-.46.11-.68.16-.3.08-.61.16-.9.25-.27.07-.53.15-.78.23-.73.23-1.43.47-2.11.74-.17.06-.33.13-.49.2-.22.09-.44.18-.66.28l-.21.1c-.28.12-.55.25-.82.39-.33.16-.65.33-.97.51-.3.16-.6.33-.89.51-.29.18-.57.36-.85.54-.28.19-.55.38-.81.57-.26.2-.52.4-.77.6-.02.01-.03.01-.03.02-.73.6-1.4,1.24-2.01,1.91-.2.22-.4.45-.59.68-.19.23-.37.47-.54.71-.17.23-.33.47-.49.72-.15.25-.3.5-.44.74-.13.26-.26.51-.38.76-.36.77-.63,1.57-.82,2.38V24.28C.28,10.87,11.15,0,24.56,0h358.44c13.41,0,24.28,10.87,24.28,24.28Z"
+    ></path>
+    <path d="M16.53,57.52c1.24-.44,2.52-.78,3.84-.99-1.32.23-2.6.56-3.84.99Z"></path>
+    <path
+      d="M23.19,56.22c-.31.02-.61.04-.91.06.11-.01.23-.02.34-.03.11,0,.22-.02.33-.02.08,0,.16-.01.24-.01Z"
+    ></path>
+    <rect x="399.28" y="56.17" width="8" height=".02"></rect>
+  </svg>
+
+  <!-- Título de la pestaña superior -->
+  <h2 class="vc-titulo-pestana">Proyecto de grado (2026)</h2>
+
+  <!-- Botón de cierre encajado en la muesca superior -->
+  <button
+    type="button"
+    class="vc-btn-salir"
+    data-creditos-cerrar
+    aria-label="Cerrar ventana de datos"
+    title="Cerrar"
+  >
+    <span class="vc-salir-x" aria-hidden="true">x</span>
+  </button>
+
+  <!-- Texto accesible equivalente a la tarjeta izquierda delineada (INPARQUES) -->
+  <span class="vc-sr-only">
+    INPARQUES. Dirección: F5R7+2M7, Caracas 1071, Distrito Capital. Teléfono: 0212-2732715.
+  </span>
+
+  <!-- Datos de autora y asesores en la tarjeta derecha (Instituto de Diseño Darias) -->
+  <div class="vc-datos-darias">
+    <p class="vc-linea vc-bold">Diseño gráfico:</p>
+    <p class="vc-linea vc-salto">Dalianyela Torres</p>
+    <p class="vc-linea">+58 4261553759</p>
+    <p class="vc-linea vc-bold vc-salto">Asesores Gráficos:</p>
+    <p class="vc-linea vc-salto">Luis Esteves</p>
+    <p class="vc-linea">Yessica Silvio</p>
+  </div>
+</div>
+
+<script>
+  function inicializarVentanasCreditos() {
+    const estructuras = document.querySelectorAll<HTMLElement>(".estructura-base-waraira");
+
+    estructuras.forEach((estructura) => {
+      if (estructura.dataset.creditosInit === "1") return;
+      estructura.dataset.creditosInit = "1";
+
+      const letrero = estructura.querySelector<HTMLElement>(".letrero-madera-vertical");
+      const btnToggle = estructura.querySelector<HTMLButtonElement>("[data-creditos-toggle]");
+      const btnsCerrar = estructura.querySelectorAll<HTMLButtonElement>("[data-creditos-cerrar]");
+
+      if (letrero?.dataset.creditosTop) {
+        estructura.style.setProperty("--creditos-btn-top", `${letrero.dataset.creditosTop}px`);
+      }
+
+      const setAbierto = (abierto: boolean) => {
+        estructura.classList.toggle("creditos-abierto", abierto);
+        if (btnToggle) {
+          btnToggle.classList.toggle("activo", abierto);
+          btnToggle.setAttribute("aria-expanded", abierto ? "true" : "false");
+        }
+      };
+
+      btnToggle?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const siguiente = !estructura.classList.contains("creditos-abierto");
+        setAbierto(siguiente);
+      });
+
+      btnsCerrar.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setAbierto(false);
+        });
+      });
+
+      // Si el usuario pulsa cualquier otra tabla de madera, el cartel principal o una pestaña del techo, cerrar la ventana
+      estructura.querySelectorAll<HTMLElement>("[data-vista-target], [data-seccion-target]").forEach((navEl) => {
+        navEl.addEventListener("click", () => {
+          if (estructura.classList.contains("creditos-abierto")) {
+            setAbierto(false);
+          }
+        });
+      });
+
+      window.addEventListener("waraira:seccion-cambiada", () => {
+        if (estructura.classList.contains("creditos-abierto")) {
+          setAbierto(false);
+        }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && estructura.classList.contains("creditos-abierto")) {
+          setAbierto(false);
+        }
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", inicializarVentanasCreditos);
+  inicializarVentanasCreditos();
+</script>
+
+<style>
+  .capa-velo-creditos {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.22);
+    z-index: 60;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.28s var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0s linear 0.28s;
+  }
+
+  :global(.estructura-base-waraira.creditos-abierto) .capa-velo-creditos {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.28s var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0s linear 0s;
+  }
+
+  /* Maderita activa elevada sobre el velo oscuro exactamente en la coordenada del poste */
+  .vc-madera-activa-top {
+    position: absolute;
+    left: 17px;
+    top: var(--creditos-btn-top, 284px);
+    width: 172px;
+    height: 31px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 71;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.24s ease,
+      filter 0.18s ease,
+      visibility 0s linear 0.24s;
+  }
+
+  .vc-madera-activa-top:hover {
+    filter: brightness(1.05);
+  }
+
+  .vc-madera-activa-top img {
+    width: 172px;
+    height: 31px;
+    display: block;
+    pointer-events: none;
+  }
+
+  :global(.estructura-base-waraira.creditos-abierto) .vc-madera-activa-top {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 0.24s ease,
+      filter 0.18s ease,
+      visibility 0s linear 0s;
+  }
+
+  /* Contenedor principal de la ventana emergente */
+  .ventana-creditos-desktop {
+    position: absolute;
+    left: 330px;
+    top: 135px;
+    width: 709.3px;
+    height: 314.98px;
+    z-index: 70;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px) scale(0.99);
+    transition:
+      opacity 0.28s var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform 0.28s var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0s linear 0.28s;
+  }
+
+  .ventana-creditos-desktop * {
+    pointer-events: none;
+  }
+
+  :global(.estructura-base-waraira.creditos-abierto) .ventana-creditos-desktop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 0.28s var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform 0.28s var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0s linear 0s;
+  }
+
+  :global(.estructura-base-waraira.creditos-abierto) .ventana-creditos-desktop * {
+    pointer-events: auto;
+  }
+
+  .vc-svg-base,
+  .vc-svg-pestana {
+    position: absolute;
+    inset: 0;
+    width: 709.3px;
+    height: 314.98px;
+    display: block;
+    user-select: none;
+    pointer-events: none !important;
+  }
+
+  .vc-svg-pestana path,
+  .vc-svg-pestana rect {
+    fill: var(--color-creditos-tema, #ff8f00);
+  }
+
+  .vc-titulo-pestana {
+    position: absolute;
+    left: 23.58px;
+    top: 17px;
+    margin: 0;
+    font-family: var(--fuente-principal, "Nunito", sans-serif);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: -0.005em;
+    color: #ffffff;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .vc-btn-salir {
+    position: absolute;
+    left: 307.28px;
+    top: 38.36px;
+    width: 84px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: 6.24px;
+    background: var(--color-creditos-tema, #ff8f00);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: filter 0.16s ease, transform 0.14s ease;
+  }
+
+  .vc-btn-salir:hover {
+    filter: brightness(1.08);
+  }
+
+  .vc-btn-salir:active {
+    transform: scale(0.97);
+  }
+
+  .vc-salir-x {
+    font-family: var(--fuente-principal, "Nunito", sans-serif);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+    margin-top: -2px;
+    user-select: none;
+  }
+
+  .vc-datos-darias {
+    position: absolute;
+    left: 502.27px;
+    top: 165.2px;
+    font-family: var(--fuente-principal, "Nunito", sans-serif);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 15.6px;
+    color: #254226;
+    text-align: left;
+  }
+
+  .vc-linea {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .vc-bold {
+    font-weight: 700;
+  }
+
+  .vc-salto {
+    margin-top: 15.6px;
+  }
+
+  .vc-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

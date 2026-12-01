@@ -1,4 +1,6 @@
 ---
+import VentanaCreditos from "./VentanaCreditos.astro";
+
 export interface Props {
   tema: "naranja" | "amarillo" | "verde" | "turquesa" | "morado";
   fondoInicial: string;
@@ -121,6 +123,9 @@ const configTema = {
   <div class="capa-modulos-contenido">
     <slot />
   </div>
+
+  <!-- CAPA 6: Ventana emergente Proyecto de grado (2026) y velo oscuro -->
+  <VentanaCreditos tema={tema} />
 </div>
 
 <style>
@@ -296,5 +301,15 @@ const configTema = {
     position: absolute;
     inset: 0;
     z-index: 25;
+  }
+
+  /* Al abrir Proyecto de grado (2026), ocultar tarjetas informativas conservando fondos y recortes naturales */
+  .estructura-base-waraira.creditos-abierto :global(.vista-panel),
+  .estructura-base-waraira.creditos-abierto :global(.modal-mapa-overlay),
+  .estructura-base-waraira.creditos-abierto :global(.pantalla-vista > :not(.recorte-derecho):not(.subvista-tab)),
+  .estructura-base-waraira.creditos-abierto :global(.subvista-tab > :not(.recorte-derecho)) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.24s ease !important;
   }
 </style>
