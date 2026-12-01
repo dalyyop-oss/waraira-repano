@@ -447,6 +447,17 @@ const RUTAS_PARQUE: RutaParque[] = [
 
       <h1 class="titulo-detalle-ruta">{RUTAS_PARQUE[0].nombreDetalle}</h1>
 
+      <button type="button" class="btn-volver-rutas" aria-label="Volver a las rutas">
+        <img
+          src="/elementos/svg/boton-volver-rutas.svg"
+          alt=""
+          aria-hidden="true"
+          class="svg-volver-rutas"
+          draggable="false"
+        />
+        <span class="texto-volver-rutas">Volver a las rutas</span>
+      </button>
+
       <!-- Métricas superiores -->
       <img
         src="/elementos/svg/icono-ruta-distancia.svg"
@@ -696,6 +707,7 @@ const RUTAS_PARQUE: RutaParque[] = [
       const imgFotoDetalle = root.querySelector(".foto-ruta-detalle");
       const dotsGaleria = root.querySelectorAll(".btn-dot-galeria[data-galeria-idx]");
       const btnVerMapa = root.querySelector(".btn-ver-mapa");
+      const btnVolverRutas = root.querySelector(".btn-volver-rutas");
 
       // Modal Mapa
       const modalOverlay = root.querySelector(".modal-mapa-overlay");
@@ -967,6 +979,13 @@ const RUTAS_PARQUE: RutaParque[] = [
           galeriaIdxActual = 0;
           renderDetalle();
           activarVista("detalle-ruta");
+        });
+      }
+
+      if (btnVolverRutas) {
+        btnVolverRutas.addEventListener("click", () => {
+          renderLista();
+          activarVista("rutas-parque");
         });
       }
 
@@ -1410,6 +1429,51 @@ const RUTAS_PARQUE: RutaParque[] = [
     line-height: 24px;
     color: #ffffff;
     z-index: 26;
+  }
+
+  .btn-volver-rutas {
+    position: absolute;
+    left: 864px;
+    top: 119.4px;
+    width: 407px;
+    height: 71.78px;
+    padding: 15.6px 24px 0 58px;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    cursor: pointer;
+    z-index: 26;
+    transition: filter 0.16s ease;
+  }
+
+  .btn-volver-rutas:hover {
+    filter: brightness(1.07);
+  }
+
+  .svg-volver-rutas {
+    position: absolute;
+    inset: 0;
+    width: 407px;
+    height: 71.78px;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .texto-volver-rutas {
+    position: relative;
+    z-index: 1;
+    font-family: var(--fuente-principal);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #ffffff;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
   }
 
   .icono-metrica {

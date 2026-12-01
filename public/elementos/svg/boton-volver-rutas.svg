@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 407 71.78">
+  <defs>
+    <style>
+      .cls-volver {
+        fill: #4caf50;
+        stroke-width: 0px;
+      }
+    </style>
+  </defs>
+  <path class="cls-volver" d="M0,24.28v26.29h379.12c13.3,0,24.51,8.98,27.88,21.21V24.28C407,10.87,396.13,0,382.72,0H24.28C10.87,0,0,10.87,0,24.28Z"/>
+</svg>
