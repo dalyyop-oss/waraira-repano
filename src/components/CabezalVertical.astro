@@ -328,16 +328,19 @@ const topDatos = cursorTop;
     opacity: 0;
   }
 
-  /* Mientras la ventana de créditos está abierta, las demás tablas lucen en madera inactiva */
-  :global(.estructura-base-waraira.creditos-abierto) .tabla-madera-btn[data-vista-target].activo .img-activa {
+  /* Mientras la ventana de créditos o el mapa emergente de ruta está abierto, las tablas lucen en madera inactiva */
+  :global(.estructura-base-waraira.creditos-abierto) .tabla-madera-btn[data-vista-target].activo .img-activa,
+  :global(.estructura-base-waraira.mapa-ruta-abierto) .tabla-madera-btn[data-vista-target].activo .img-activa {
     opacity: 0;
   }
 
-  :global(.estructura-base-waraira.creditos-abierto) .tabla-madera-btn[data-vista-target].activo .img-reposo {
+  :global(.estructura-base-waraira.creditos-abierto) .tabla-madera-btn[data-vista-target].activo .img-reposo,
+  :global(.estructura-base-waraira.mapa-ruta-abierto) .tabla-madera-btn[data-vista-target].activo .img-reposo {
     opacity: 1;
   }
 
-  :global(.estructura-base-waraira.creditos-abierto) .tabla-madera-btn[data-vista-target].con-texto.activo .texto-tabla {
+  :global(.estructura-base-waraira.creditos-abierto) .tabla-madera-btn[data-vista-target].con-texto.activo .texto-tabla,
+  :global(.estructura-base-waraira.mapa-ruta-abierto) .tabla-madera-btn[data-vista-target].con-texto.activo .texto-tabla {
     color: #a6a59d;
   }
 </style>

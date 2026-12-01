@@ -124,6 +124,9 @@ const configTema = {
     <slot />
   </div>
 
+  <!-- CAPA 5B: Ventanas emergentes propias de módulo (ej: mapas vectoriales de rutas) -->
+  <slot name="overlay" />
+
   <!-- CAPA 6: Ventana emergente Proyecto de grado (2026) y velo oscuro -->
   <VentanaCreditos tema={tema} />
 </div>
@@ -303,11 +306,12 @@ const configTema = {
     z-index: 25;
   }
 
-  /* Al abrir Proyecto de grado (2026), ocultar tarjetas informativas conservando fondos y recortes naturales */
+  /* Al abrir Proyecto de grado (2026) o el mapa emergente de ruta, ocultar tarjetas informativas conservando fondos y recortes naturales */
   .estructura-base-waraira.creditos-abierto :global(.vista-panel),
   .estructura-base-waraira.creditos-abierto :global(.modal-mapa-overlay),
   .estructura-base-waraira.creditos-abierto :global(.pantalla-vista > :not(.recorte-derecho):not(.subvista-tab)),
-  .estructura-base-waraira.creditos-abierto :global(.subvista-tab > :not(.recorte-derecho)) {
+  .estructura-base-waraira.creditos-abierto :global(.subvista-tab > :not(.recorte-derecho)),
+  .estructura-base-waraira.mapa-ruta-abierto :global(.vista-panel) {
     opacity: 0 !important;
     pointer-events: none !important;
     transition: opacity 0.24s ease !important;

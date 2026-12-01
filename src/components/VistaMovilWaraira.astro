@@ -806,7 +806,7 @@ const MADERA_DATOS_POR_SEC: Record<SeccionId, string> = {
               <button type="button" class="mv-tab-verde" data-mv-detalle-tab="advertencias" aria-selected="false">
                 Advertencias
               </button>
-              <button type="button" class="mv-tab-verde mv-btn-mapa-verde" id="mv-btn-ver-mapa" disabled aria-disabled="true">
+              <button type="button" class="mv-tab-verde mv-btn-mapa-verde" id="mv-btn-ver-mapa">
                 Ver mapa
               </button>
             </div>
@@ -1253,30 +1253,21 @@ const MADERA_DATOS_POR_SEC: Record<SeccionId, string> = {
     </section>
   </main>
 
-  <!-- Modal mapa móvil -->
-  <div class="mv-modal-mapa-overlay" id="mv-modal-mapa" role="dialog" aria-modal="true" aria-labelledby="mv-modal-titulo">
+  <!-- Ventana emergente de mapa vectorial móvil -->
+  <div class="mv-modal-mapa-overlay" id="mv-modal-mapa" role="dialog" aria-modal="true" aria-label="Mapa de la ruta">
     <div class="mv-modal-mapa-card">
-      <header class="mv-modal-header">
-        <div>
-          <h2 id="mv-modal-titulo">Mapa de ruta</h2>
-          <p id="mv-modal-subtitulo"></p>
-        </div>
-        <button type="button" class="mv-modal-cerrar" id="mv-btn-cerrar-mapa" aria-label="Cerrar mapa">×</button>
-      </header>
+      <button type="button" class="mv-modal-cerrar" id="mv-btn-cerrar-mapa" aria-label="Cerrar mapa">
+        <img src="/elementos/svg/boton-salir-mapa.svg" alt="" aria-hidden="true" draggable="false" />
+      </button>
       <div class="mv-modal-cuerpo">
-        <iframe
-          id="mv-iframe-mapa"
-          title="Ubicación de la ruta en el Parque Nacional Waraira Repano"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+        <img
+          id="mv-img-mapa-svg"
+          src="/elementos/svg/mapas/mapa-galipan-via-cotiza.svg"
+          alt="Mapa de la ruta"
+          draggable="false"
+        />
       </div>
-      <footer class="mv-modal-footer">
-        <span id="mv-modal-coords"></span>
-        <a id="mv-link-gmaps" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
-          Google Maps
-        </a>
-      </footer>
+      <p class="mv-mapa-hint">Desliza horizontalmente para explorar el mapa completo</p>
     </div>
   </div>
 
@@ -1434,7 +1425,16 @@ const MADERA_DATOS_POR_SEC: Record<SeccionId, string> = {
     const btnsCreditosToggle = root.querySelectorAll<HTMLButtonElement>("[data-mv-creditos-toggle]");
     const btnsCreditosCerrar = root.querySelectorAll<HTMLButtonElement>("[data-mv-creditos-cerrar]");
 
+    const modalMapaPrelim = root.querySelector<HTMLElement>("#mv-modal-mapa");
+    const limpiarMapaMovil = () => {
+      if (root.classList.contains("mv-mapa-abierto")) {
+        root.classList.remove("mv-mapa-abierto");
+        modalMapaPrelim?.classList.remove("abierto");
+      }
+    };
+
     const setCreditosMovil = (abierto: boolean) => {
+      if (abierto) limpiarMapaMovil();
       root.classList.toggle("mv-creditos-abierto", abierto);
       modalCreditos?.classList.toggle("abierto", abierto);
       const secActual = root.dataset.seccionActiva || "quienes-somos";
@@ -1470,6 +1470,7 @@ const MADERA_DATOS_POR_SEC: Record<SeccionId, string> = {
     });
 
     function activarVistaEnSeccion(secId: string, vistaId: string, fondoCustom?: string) {
+      limpiarMapaMovil();
       if (root.classList.contains("mv-creditos-abierto")) {
         setCreditosMovil(false);
       }
@@ -1506,6 +1507,7 @@ const MADERA_DATOS_POR_SEC: Record<SeccionId, string> = {
     }
 
     function cambiarSeccionMovil(secId: string, propagar = true) {
+      limpiarMapaMovil();
       if (root.classList.contains("mv-creditos-abierto")) {
         setCreditosMovil(false);
       }
@@ -1967,45 +1969,27 @@ const MADERA_DATOS_POR_SEC: Record<SeccionId, string> = {
       });
     });
 
-    // Modal mapa móvil
+    // Ventana emergente de mapa vectorial móvil
     const modal = root.querySelector("#mv-modal-mapa");
     const btnVerMapa = root.querySelector("#mv-btn-ver-mapa");
     const btnCerrarMapa = root.querySelector("#mv-btn-cerrar-mapa");
-    const iframeMapa = root.querySelector("#mv-iframe-mapa") as HTMLIFrameElement | null;
-    const modalTit = root.querySelector("#mv-modal-titulo");
-    const modalSub = root.querySelector("#mv-modal-subtitulo");
-    const modalCoords = root.querySelector("#mv-modal-coords");
-    const linkGmaps = root.querySelector("#mv-link-gmaps") as HTMLAnchorElement | null;
-    let timerIframe: number | null = null;
+    const imgMapaSvgMovil = root.querySelector("#mv-img-mapa-svg") as HTMLImageElement | null;
 
     const cerrarMapa = () => {
       if (!modal) return;
       modal.classList.remove("abierto");
-      if (timerIframe) clearTimeout(timerIframe);
-      timerIframe = window.setTimeout(() => {
-        if (!modal.classList.contains("abierto") && iframeMapa?.getAttribute("src")) {
-          iframeMapa.removeAttribute("src");
-        }
-      }, 280);
+      root.classList.remove("mv-mapa-abierto");
     };
 
     if (btnVerMapa && modal) {
       btnVerMapa.addEventListener("click", () => {
         if ((btnVerMapa as HTMLButtonElement).disabled) return;
-        if (timerIframe) {
-          clearTimeout(timerIframe);
-          timerIframe = null;
-        }
         const ruta = RUTAS_PARQUE_MOVIL[rutaActivaIdx];
-        if (modalTit) modalTit.textContent = `Mapa: ${ruta.nombreDetalle}`;
-        if (modalSub) modalSub.textContent = ruta.mapaAccesoCorto;
-        if (modalCoords) modalCoords.textContent = `Coordenadas: ${ruta.mapaCoords}`;
-        if (iframeMapa) {
-          iframeMapa.src = `https://maps.google.com/maps?q=${encodeURIComponent(ruta.mapaCoords)}&z=14&output=embed`;
+        if (imgMapaSvgMovil) {
+          imgMapaSvgMovil.src = `/elementos/svg/mapas/mapa-${ruta.slug}.svg`;
+          imgMapaSvgMovil.alt = `Mapa de la ruta ${ruta.nombreDetalle}`;
         }
-        if (linkGmaps) {
-          linkGmaps.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ruta.mapaCoords)}`;
-        }
+        root.classList.add("mv-mapa-abierto");
         modal.classList.add("abierto");
       });
     }
@@ -3289,15 +3273,14 @@ const MADERA_DATOS_POR_SEC: Record<SeccionId, string> = {
     padding: 14px;
   }
 
-  /* Modal Mapa móvil */
+  /* Ventana emergente de mapa vectorial móvil */
   .mv-modal-mapa-overlay {
     display: flex;
     position: fixed;
     inset: 0;
     z-index: 95;
-    padding: 16px;
-    background: rgba(18, 40, 20, 0.58);
-    backdrop-filter: blur(4px);
+    padding: 14px;
+    background: rgba(166, 172, 166, 0.56);
     align-items: center;
     justify-content: center;
     opacity: 0;
@@ -3322,16 +3305,16 @@ const MADERA_DATOS_POR_SEC: Record<SeccionId, string> = {
   }
 
   .mv-modal-mapa-card {
+    position: relative;
     width: 100%;
-    max-width: 460px;
-    height: min(78dvh, 480px);
-    border-radius: 22px;
-    background: #ffffff;
+    max-width: 520px;
+    border-radius: 18px 22px 18px 18px;
+    background: rgba(246, 248, 245, 0.96);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32);
-    transform: translateY(10px) scale(0.96);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+    transform: translateY(10px) scale(0.97);
     transition: transform 0.28s var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1));
   }
 
@@ -3339,69 +3322,46 @@ const MADERA_DATOS_POR_SEC: Record<SeccionId, string> = {
     transform: translateY(0) scale(1);
   }
 
-  .mv-modal-header {
-    padding: 12px 14px;
-    background: #4bae50;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .mv-modal-header h2 {
-    font-size: 16px;
-    font-weight: 700;
-  }
-
-  .mv-modal-header p {
-    font-size: 12px;
-    opacity: 0.92;
-  }
-
   .mv-modal-cerrar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48px;
+    height: 41px;
+    padding: 0;
     border: none;
-    background: rgba(255, 255, 255, 0.24);
-    color: #ffffff;
-    font-size: 22px;
-    line-height: 1;
+    background: transparent;
     cursor: pointer;
-    flex-shrink: 0;
+    z-index: 5;
   }
 
-  .mv-modal-cuerpo {
-    flex: 1;
-    background: #e9f2ea;
-  }
-
-  .mv-modal-cuerpo iframe {
+  .mv-modal-cerrar img {
     width: 100%;
     height: 100%;
-    border: 0;
     display: block;
   }
 
-  .mv-modal-footer {
-    padding: 10px 14px;
-    background: #f5f8f5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 12.5px;
-    font-weight: 600;
+  .mv-modal-cuerpo {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .mv-modal-footer a {
-    padding: 7px 14px;
-    border-radius: 10px;
-    background: #4bae50;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 700;
+  .mv-modal-cuerpo img {
+    height: min(62dvh, 360px);
+    width: auto;
+    display: block;
+    max-width: none;
+  }
+
+  .mv-mapa-hint {
+    margin: 0;
+    padding: 7px 12px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: center;
+    color: #254226;
+    background: rgba(76, 175, 80, 0.1);
   }
 
   /* Icono (i) en maderita móvil y ventana Proyecto de grado (2026) */
@@ -3433,7 +3393,8 @@ const MADERA_DATOS_POR_SEC: Record<SeccionId, string> = {
     color: #a6a59d;
   }
 
-  .vista-movil-waraira.mv-creditos-abierto .mv-contenido {
+  .vista-movil-waraira.mv-creditos-abierto .mv-contenido,
+  .vista-movil-waraira.mv-mapa-abierto .mv-contenido {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.24s ease;
