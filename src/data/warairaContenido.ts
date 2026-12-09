@@ -197,7 +197,7 @@ export const SECCIONES_WARAIRA: SeccionConfig[] = [
   },
   {
     id: "emergencias",
-    etiquetaLineas: ["Emergencias\u00A0y", "protocolos"],
+    etiquetaLineas: ["Emergencias", "y\u00A0protocolos"],
     titulo: "Emergencias y protocolos",
     color: "#25a69a",
     colorOscuro: "#167a70",
