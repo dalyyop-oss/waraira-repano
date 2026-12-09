@@ -150,12 +150,12 @@ const slideInicial = SLIDES[0];
     <p class="home-subtitulo-fijo">Donde Caracas respira.</p>
     <h1 class="home-frase" id="home-frase-activa">{slideInicial.frase}</h1>
     <a
-      href={slideInicial.ruta}
+      href="/QuienesSomos"
       class="home-cta"
       id="home-cta-activo"
       style={`color: ${slideInicial.colorTextoCta}; --cta-borde: ${slideInicial.color};`}
     >
-      <span id="home-cta-texto">Explorar {slideInicial.titulo}</span>
+      <span id="home-cta-texto">Explorar</span>
       <svg
         class="home-cta-flecha"
         viewBox="0 0 20 20"
@@ -196,7 +196,6 @@ const slideInicial = SLIDES[0];
     const slides = Array.from(root.querySelectorAll<HTMLElement>(".home-slide"));
     const elFrase = document.getElementById("home-frase-activa");
     const elCta = document.getElementById("home-cta-activo") as HTMLAnchorElement | null;
-    const elCtaTexto = document.getElementById("home-cta-texto");
     const elLive = document.getElementById("home-live-region");
 
     const mediaReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -267,7 +266,6 @@ const slideInicial = SLIDES[0];
 
       const slideActivo = slides[destino];
       const titulo = slideActivo.dataset.slideTitulo || "";
-      const ruta = slideActivo.dataset.slideRuta || "/";
       const frase = slideActivo.dataset.slideFrase || "";
       const colorBorde = slideActivo.dataset.slideColor || "#ff8f00";
       const colorCta = slideActivo.dataset.slideColorCta || "#254226";
@@ -287,12 +285,8 @@ const slideInicial = SLIDES[0];
       }
 
       if (elCta) {
-        elCta.href = ruta;
         elCta.style.color = colorCta;
         elCta.style.setProperty("--cta-borde", colorBorde);
-      }
-      if (elCtaTexto) {
-        elCtaTexto.textContent = `Explorar ${titulo}`;
       }
       if (elLive) {
         elLive.textContent = `${titulo}: ${frase}`;
