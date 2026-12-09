@@ -516,7 +516,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     tiempo: "2 a 3 horas",
     dificultad: "Media",
     descripcion:
-      "Ruta que asciende al poblado de Galipán, famoso por sus cultivos de flores y fresas. Pasa por el área recreativa Los Venados y conecta con el Hotel Humboldt y la estación del Teleférico.",
+      "Ruta que asciende al poblado de Galipán, famoso por sus cultivos de flores y fresas.\n\nPasa por el área recreativa Los Venados y conecta con el Hotel Humboldt y la estación del Teleférico.",
     acceso: [
       { texto: "Cotiza, Av. Peñalver (entre San Bernardino y Cotiza)." },
       { texto: "Se puede acceder en vehículo 4x4 o a pie." },
@@ -573,7 +573,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     tiempo: "4 horas",
     dificultad: "Media",
     descripcion:
-      "El Pico El Ávila se identifica con facilidad desde Caracas gracias al icónico Hotel Humboldt. Durante el ascenso, se aprecian vistas panorámicas de la ciudad y se observan los cambios de vegetación, que van desde la sabana hasta el subpáramo, reflejando los distintos pisos altitudinales.",
+      "El Pico El Ávila se identifica con facilidad desde Caracas gracias al icónico Hotel Humboldt.\n\nDurante el ascenso, se aprecian vistas panorámicas de la ciudad y se observan los cambios de vegetación, que van desde la sabana hasta el subpáramo, reflejando los distintos pisos altitudinales.",
     acceso: [
       { texto: "Entrada por Sendero San Bernardino - Humboldt, detrás del Hotel Ávila (Cota Mil)." },
       { prefix: "Teleférico:", texto: "acceso en Maripérez." },
@@ -602,7 +602,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     tiempo: "1 a 2 horas",
     dificultad: "Media",
     descripcion:
-      "La ruta más popular y transitada del parque. Un ascenso constante por escalones y caminos de tierra que lleva hasta el puesto de guardaparques Sabas Nieves, con vistas panorámicas de Caracas.",
+      "La ruta más popular y transitada del parque.\n\nUn ascenso constante por escalones y caminos de tierra que lleva hasta el puesto de guardaparques Sabas Nieves, con vistas panorámicas de Caracas.",
     acceso: [{ texto: "Altamira, 10ma Transversal (entre 2da y 3ra Avenida)." }],
     caracteristicas: [
       { prefix: "Puesto de guardaparques:", texto: "Sabas Nieves I y II / incluyen punto de hidratación." },
@@ -630,7 +630,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     tiempo: "4 a 5 horas",
     dificultad: "Alta",
     descripcion:
-      "Ruta que sigue el curso de la quebrada Quintero a través de densa vegetación. Ideal para excursionistas experimentados que buscan una experiencia silvestre y fresca.",
+      "Esta ruta sigue el curso de la quebrada Quintero a través de una densa vegetación.\n\nIdeal para excursionistas experimentados que buscan una experiencia silvestre y fresca.",
     acceso: [{ texto: "Sector Quintero / Sebucán, este de Caracas." }],
     caracteristicas: [
       { prefix: "Puesto de guardaparques:", texto: "Cachimbo." },
@@ -638,7 +638,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     ],
     advertencias: [
       { texto: "Sendero poco señalizado en tramos." },
-      { texto: "Riesgo de crecida en lluvias debido a abundantes cruces de agua, cascadas y pozas naturales." },
+      { texto: "Riesgo de crecida en lluvias debido a cruces de agua, cascadas y pozas." },
     ],
     fotoLista: "/fotos/rutas/quebrada-quintero-lista.webp",
     fotosDetalle: [
@@ -657,7 +657,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     tiempo: "3.5 horas",
     dificultad: "Media",
     descripcion:
-      "Gran parte del trayecto discurre bajo la sombra fresca de frondosos árboles. La ruta culmina en la imponente mole rocosa de Piedra El Indio a 1.600 msnm, mirador natural privilegiado sobre la ciudad.",
+      "Gran parte del trayecto discurre bajo la sombra fresca de frondosos árboles.\n\nLa ruta culmina en la imponente mole rocosa de Piedra El Indio a 1.600 msnm, mirador natural privilegiado sobre la ciudad.",
     acceso: [{ texto: "Av. Boyacá (Cota Mil) a la altura de Sebucán / entrada en PGP Cachimbo." }],
     caracteristicas: [
       { prefix: "Puesto de guardaparques:", texto: "Cachimbo / incluye punto de hidratación." },
@@ -684,7 +684,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     tiempo: "6 a 8 horas",
     dificultad: "Alta",
     descripcion:
-      "Una de las rutas más emblemáticas de Caracas. La formación montañosa conocida como «La Silla» incluye el Pico Occidental (2.480 m) y el Pico Oriental (2.640 m).",
+      "Una de las rutas más emblemáticas de Caracas.\n\nLa formación montañosa conocida como «La Silla» incluye el Pico Occidental (2.480 m) y el Pico Oriental (2.640 m).",
     acceso: [
       { texto: "El ascenso pasa por el refugio «No te apures» a 1.800 msnm, punto de bifurcación hacia ambos picos." },
     ],
@@ -714,7 +714,7 @@ export const RUTAS_PARQUE_MOVIL: RutaParque[] = [
     tiempo: "10 a 14 horas",
     dificultad: "Alta",
     descripcion:
-      "La ruta más exigente del parque, se caracteriza por sus formaciones rocosas gigantescas y vistas simultáneas al valle de Caracas y al Mar Caribe separadas por la Fila Maestra. Zonas de acampada: Rancho Grande, El Urquijo, Lagunazo y Anfiteatro.",
+      "La ruta más exigente del parque, se caracteriza por sus formaciones rocosas gigantescas y vistas simultáneas al valle de Caracas y al Mar Caribe separadas por la Fila Maestra.\n\nZonas de acampada: Rancho Grande, El Urquijo, Lagunazo y Anfiteatro.",
     acceso: [{ texto: "La Julia, sector El Marqués (final Av. Sanz)." }],
     caracteristicas: [
       { prefix: "Puesto de guardaparques:", texto: "La Julia." },

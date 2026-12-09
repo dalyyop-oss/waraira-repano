@@ -14,21 +14,10 @@ const COLOR_POR_TEMA: Record<Props["tema"], string> = {
 };
 
 const colorTema = COLOR_POR_TEMA[tema];
-const maderaActivaSrc = `/elementos/botones/madera-activa-datos-${tema}.svg`;
 ---
 
 <!-- Velo oscuro traslúcido sobre fondo, cabezal y recortes naturales al abrir la ventana -->
 <div class="capa-velo-creditos" aria-hidden="true"></div>
-
-<!-- Maderita (i) activa sin velo cuando la ventana de créditos está abierta -->
-<button
-  type="button"
-  class="vc-madera-activa-top"
-  data-creditos-cerrar
-  aria-label="Cerrar ventana Proyecto de grado (2026)"
->
-  <img src={maderaActivaSrc} alt="" draggable="false" />
-</button>
 
 <!-- Ventana emergente Proyecto de grado (2026) (709.3 × 314.98 en x=330, y=135) -->
 <div
@@ -102,13 +91,8 @@ const maderaActivaSrc = `/elementos/botones/madera-activa-datos-${tema}.svg`;
       if (estructura.dataset.creditosInit === "1") return;
       estructura.dataset.creditosInit = "1";
 
-      const letrero = estructura.querySelector<HTMLElement>(".letrero-madera-vertical");
       const btnToggle = estructura.querySelector<HTMLButtonElement>("[data-creditos-toggle]");
       const btnsCerrar = estructura.querySelectorAll<HTMLButtonElement>("[data-creditos-cerrar]");
-
-      if (letrero?.dataset.creditosTop) {
-        estructura.style.setProperty("--creditos-btn-top", `${letrero.dataset.creditosTop}px`);
-      }
 
       const setAbierto = (abierto: boolean) => {
         estructura.classList.toggle("creditos-abierto", abierto);
@@ -177,48 +161,6 @@ const maderaActivaSrc = `/elementos/botones/madera-activa-datos-${tema}.svg`;
     visibility: visible;
     transition:
       opacity 0.28s var(--ease-suave, cubic-bezier(0.22, 1, 0.36, 1)),
-      visibility 0s linear 0s;
-  }
-
-  /* Maderita activa elevada sobre el velo oscuro exactamente en la coordenada del poste */
-  .vc-madera-activa-top {
-    position: absolute;
-    left: 17px;
-    top: var(--creditos-btn-top, 284px);
-    width: 172px;
-    height: 31px;
-    padding: 0;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    z-index: 71;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition:
-      opacity 0.24s ease,
-      filter 0.18s ease,
-      visibility 0s linear 0.24s;
-  }
-
-  .vc-madera-activa-top:hover {
-    filter: brightness(1.05);
-  }
-
-  .vc-madera-activa-top img {
-    width: 172px;
-    height: 31px;
-    display: block;
-    pointer-events: none;
-  }
-
-  :global(.estructura-base-waraira.creditos-abierto) .vc-madera-activa-top {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition:
-      opacity 0.24s ease,
-      filter 0.18s ease,
       visibility 0s linear 0s;
   }
 
