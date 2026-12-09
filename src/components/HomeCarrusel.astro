@@ -1,0 +1,879 @@
+---
+import { tipografiaEditorial } from "../data/warairaContenido";
+
+/**
+ * Configuración centralizada de los 5 slides del Home («Cinco luces del Ávila»).
+ * Para cambiar una foto, basta con reemplazar el archivo en public/fotos/home/
+ * manteniendo el mismo nombre (o editar este arreglo para ajustar textos, colores o encuadres).
+ */
+interface HomeSlide {
+  id: string;
+  titulo: string;
+  ruta: string;
+  color: string;
+  colorTextoCta: string;
+  imagen: string;
+  alt: string;
+  lomita: string;
+  posDesktop: string;
+  posMobile: string;
+  velo: string;
+  frase: string;
+}
+
+const SLIDES: HomeSlide[] = [
+  {
+    id: "quienes-somos",
+    titulo: "¿Quiénes somos?",
+    ruta: "/QuienesSomos",
+    color: "#ff8f00",
+    colorTextoCta: "#cc6f00",
+    imagen: "/fotos/home/slide-1-quienes-somos.webp",
+    alt: "Vista de la Silla de Caracas elevándose sobre la ciudad desde el Parque Nacional Waraira Repano",
+    lomita: "/elementos/svg/lomita-quienes-somos.svg",
+    posDesktop: "50% 30%",
+    posMobile: "55% 35%",
+    velo: "linear-gradient(0deg, rgba(204,111,0,.88) 0%, rgba(255,143,0,.55) 32%, rgba(255,143,0,.18) 62%, rgba(18,24,18,.30) 100%)",
+    frase: tipografiaEditorial("Guardián y refugio natural de la ciudad."),
+  },
+  {
+    id: "patrimonio-natural",
+    titulo: "Patrimonio natural",
+    ruta: "/PatrimonioNatural",
+    color: "#eac00f",
+    colorTextoCta: "#8a6a00",
+    imagen: "/fotos/home/slide-2-patrimonio.webp",
+    alt: "Cumbre del Pico Occidental bajo cielo despejado en el Parque Nacional Waraira Repano",
+    lomita: "/elementos/svg/lomita-patrimonio-natural.svg",
+    posDesktop: "60% 40%",
+    posMobile: "58% 45%",
+    velo: "linear-gradient(0deg, rgba(150,112,0,.90) 0%, rgba(185,141,0,.62) 32%, rgba(234,192,15,.22) 62%, rgba(18,24,18,.36) 100%)",
+    frase: tipografiaEditorial("Cumbres que tocan los 2.765 metros."),
+  },
+  {
+    id: "guia-visitante",
+    titulo: "Guía del visitante",
+    ruta: "/GuiaDelVisitante",
+    color: "#4bae50",
+    colorTextoCta: "#38893c",
+    imagen: "/fotos/home/slide-3-guia.webp",
+    alt: "Helechos verdes del bosque nublado a lo largo de los senderos del Waraira Repano",
+    lomita: "/elementos/svg/lomita-guia-visitante.svg",
+    posDesktop: "50% 50%",
+    posMobile: "50% 50%",
+    velo: "linear-gradient(0deg, rgba(56,137,60,.88) 0%, rgba(75,174,80,.52) 32%, rgba(75,174,80,.16) 62%, rgba(18,24,18,.30) 100%)",
+    frase: tipografiaEditorial("Ocho rutas para descubrirlo a tu ritmo."),
+  },
+  {
+    id: "emergencias",
+    titulo: "Emergencias y protocolos",
+    ruta: "/EmergenciasYProtocolos",
+    color: "#25a69a",
+    colorTextoCta: "#167a70",
+    imagen: "/fotos/home/slide-4-emergencias.webp",
+    alt: "Neblina envolviendo la cumbre del Pico El Ávila al atardecer",
+    lomita: "/elementos/svg/lomita-emergencias.svg",
+    posDesktop: "40% 45%",
+    posMobile: "38% 45%",
+    velo: "linear-gradient(0deg, rgba(22,122,112,.88) 0%, rgba(37,166,154,.52) 32%, rgba(37,166,154,.16) 62%, rgba(18,24,18,.30) 100%)",
+    frase: tipografiaEditorial("Sube preparado, regresa seguro."),
+  },
+  {
+    id: "normativa",
+    titulo: "Conoce su normativa",
+    ruta: "/ConoceSuNormativa",
+    color: "#6856a0",
+    colorTextoCta: "#4e3f80",
+    imagen: "/fotos/home/slide-5-normativa.webp",
+    alt: "Cunaguaro sobre una rama en el bosque protegido del Parque Nacional Waraira Repano",
+    lomita: "/elementos/svg/lomita-normativa.svg",
+    posDesktop: "32% 50%",
+    posMobile: "28% 50%",
+    velo: "linear-gradient(0deg, rgba(78,63,128,.90) 0%, rgba(104,86,160,.55) 32%, rgba(104,86,160,.18) 62%, rgba(18,24,18,.32) 100%)",
+    frase: tipografiaEditorial("Cuidarlo es tarea de todos."),
+  },
+];
+
+const slideInicial = SLIDES[0];
+---
+
+<section
+  class="home-carrusel"
+  id="home-waraira"
+  aria-roledescription="carrusel"
+  aria-label="Luces del Waraira Repano"
+  data-duracion="6000"
+>
+  <!-- Capa de slides a pantalla completa -->
+  <div class="home-slides">
+    {SLIDES.map((slide, idx) => (
+      <div
+        class:list={["home-slide", { activo: idx === 0 }]}
+        data-slide-idx={String(idx)}
+        data-slide-id={slide.id}
+        data-slide-titulo={slide.titulo}
+        data-slide-ruta={slide.ruta}
+        data-slide-frase={slide.frase}
+        data-slide-color-cta={slide.colorTextoCta}
+        data-slide-imagen={slide.imagen}
+        aria-hidden={idx === 0 ? "false" : "true"}
+        inert={idx !== 0 ? true : undefined}
+      >
+        <img
+          src={slide.imagen}
+          alt={slide.alt}
+          class="home-slide-foto"
+          style={`--pos-desktop: ${slide.posDesktop}; --pos-mobile: ${slide.posMobile};`}
+          loading={idx === 0 ? "eager" : "lazy"}
+          fetchpriority={idx === 0 ? "high" : undefined}
+          draggable="false"
+        />
+        <div class="velo-modulo" style={`background: ${slide.velo};`} aria-hidden="true"></div>
+        <img
+          src={slide.lomita}
+          alt=""
+          aria-hidden="true"
+          class="home-slide-lomita"
+          draggable="false"
+        />
+      </div>
+    ))}
+  </div>
+
+  <!-- Velo radial global para garantizar legibilidad del texto central -->
+  <div class="velo-lectura-global" aria-hidden="true"></div>
+
+  <!-- Marca superior izquierda: letrero de madera WARAIRA REPANO -->
+  <div class="home-marca" aria-hidden="true">
+    <img
+      src="/elementos/poste-madera-limpio.webp"
+      alt="Waraira Repano"
+      class="home-marca-img"
+      draggable="false"
+    />
+  </div>
+
+  <!-- Contenido central -->
+  <main class="home-centro">
+    <p class="home-eyebrow">PARQUE NACIONAL WARAIRA REPANO</p>
+    <h1 class="home-titulo">Donde Caracas respira.</h1>
+    <p class="home-frase" id="home-frase-activa">{slideInicial.frase}</p>
+    <a
+      href={slideInicial.ruta}
+      class="home-cta"
+      id="home-cta-activo"
+      style={`color: ${slideInicial.colorTextoCta};`}
+    >
+      <span id="home-cta-texto">Explorar {slideInicial.titulo}</span>
+      <svg
+        class="home-cta-flecha"
+        viewBox="0 0 20 20"
+        width="18"
+        height="18"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2"
+          stroke="currentColor"
+          stroke-width="2.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </a>
+  </main>
+
+  <!-- Indicadores «senderos» (5 barras de progreso por módulo) -->
+  <nav class="home-senderos" id="home-senderos" aria-label="Módulos del parque">
+    <p class="home-sendero-movil-label" id="home-sendero-movil-label" aria-hidden="true">
+      {slideInicial.titulo}
+    </p>
+    <div class="home-senderos-fila" role="tablist" aria-label="Seleccionar módulo destacado">
+      {SLIDES.map((slide, idx) => (
+        <button
+          type="button"
+          class:list={["home-sendero-btn", { activo: idx === 0 }]}
+          data-sendero-idx={String(idx)}
+          role="tab"
+          aria-selected={idx === 0 ? "true" : "false"}
+          aria-label={`Ver ${slide.titulo}`}
+        >
+          <span class="home-sendero-encabezado">
+            <span
+              class="home-sendero-punto"
+              style={`background-color: ${slide.color};`}
+              aria-hidden="true"
+            ></span>
+            <span class="home-sendero-etiqueta">{slide.titulo}</span>
+          </span>
+          <span class="home-sendero-pista" aria-hidden="true">
+            <span class="home-sendero-progreso"></span>
+          </span>
+        </button>
+      ))}
+    </div>
+  </nav>
+
+  <!-- Créditos discretos sobre la lomita inferior -->
+  <footer class="home-creditos">
+    Proyecto de grado 2026 · Dalianyela Torres · Instituto de Diseño Darias
+  </footer>
+
+  <!-- Región aria-live para lectores de pantalla -->
+  <div class="home-sr-only" id="home-live-region" aria-live="polite" aria-atomic="true">
+    {slideInicial.titulo}
+  </div>
+</section>
+
+<script>
+  function inicializarHomeCarrusel() {
+    const root = document.getElementById("home-waraira");
+    if (!root || root.dataset.init === "1") return;
+    root.dataset.init = "1";
+
+    const DURACION = Number(root.dataset.duracion || "6000");
+    const slides = Array.from(root.querySelectorAll<HTMLElement>(".home-slide"));
+    const senderos = Array.from(root.querySelectorAll<HTMLButtonElement>(".home-sendero-btn"));
+    const elFrase = document.getElementById("home-frase-activa");
+    const elCta = document.getElementById("home-cta-activo") as HTMLAnchorElement | null;
+    const elCtaTexto = document.getElementById("home-cta-texto");
+    const elMovilLabel = document.getElementById("home-sendero-movil-label");
+    const elLive = document.getElementById("home-live-region");
+    const navSenderos = document.getElementById("home-senderos");
+
+    const mediaReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduceMotion = mediaReduce.matches;
+    let indiceActual = 0;
+    let timerId: number | null = null;
+    let inicioTurno = performance.now();
+    let restante = DURACION;
+    let pausadoPorHover = false;
+    let pausadoPorFocus = false;
+    let pausadoPorVisibilidad = document.hidden;
+
+    const estaPausado = () =>
+      reduceMotion || pausadoPorHover || pausadoPorFocus || pausadoPorVisibilidad;
+
+    function actualizarEstadoPausa() {
+      const p = estaPausado();
+      root.classList.toggle("pausado", p);
+      if (p) {
+        if (timerId !== null) {
+          window.clearTimeout(timerId);
+          timerId = null;
+          restante = Math.max(0, restante - (performance.now() - inicioTurno));
+        }
+      } else if (timerId === null) {
+        programarSiguiente(restante > 50 ? restante : DURACION);
+      }
+    }
+
+    function programarSiguiente(ms: number) {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+      if (estaPausado()) return;
+      restante = ms;
+      inicioTurno = performance.now();
+      timerId = window.setTimeout(() => {
+        timerId = null;
+        irASlide((indiceActual + 1) % slides.length);
+      }, ms);
+    }
+
+    function reiniciarAnimacion(el: HTMLElement | null) {
+      if (!el) return;
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+    }
+
+    function irASlide(nuevoIndice: number) {
+      const total = slides.length;
+      const destino = ((nuevoIndice % total) + total) % total;
+      indiceActual = destino;
+
+      slides.forEach((slide, i) => {
+        const activo = i === destino;
+        slide.classList.toggle("activo", activo);
+        slide.setAttribute("aria-hidden", activo ? "false" : "true");
+        if (activo) {
+          slide.removeAttribute("inert");
+          const img = slide.querySelector<HTMLElement>(".home-slide-foto");
+          if (!reduceMotion) reiniciarAnimacion(img);
+        } else {
+          slide.setAttribute("inert", "");
+        }
+      });
+
+      senderos.forEach((btn, i) => {
+        const activo = i === destino;
+        btn.classList.toggle("activo", activo);
+        btn.setAttribute("aria-selected", activo ? "true" : "false");
+        const barra = btn.querySelector<HTMLElement>(".home-sendero-progreso");
+        if (activo) {
+          reiniciarAnimacion(barra);
+        }
+      });
+
+      const slideActivo = slides[destino];
+      const titulo = slideActivo.dataset.slideTitulo || "";
+      const ruta = slideActivo.dataset.slideRuta || "/";
+      const frase = slideActivo.dataset.slideFrase || "";
+      const colorCta = slideActivo.dataset.slideColorCta || "#254226";
+
+      if (elFrase) {
+        elFrase.textContent = frase;
+        if (!reduceMotion) {
+          elFrase.getAnimations().forEach((a) => a.cancel());
+          elFrase.animate(
+            [
+              { opacity: 0, transform: "translateY(8px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            { duration: 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+          );
+        }
+      }
+
+      if (elCta) {
+        elCta.href = ruta;
+        elCta.style.color = colorCta;
+      }
+      if (elCtaTexto) {
+        elCtaTexto.textContent = `Explorar ${titulo}`;
+      }
+      if (elMovilLabel) {
+        elMovilLabel.textContent = titulo;
+      }
+      if (elLive) {
+        elLive.textContent = titulo;
+      }
+
+      restante = DURACION;
+      programarSiguiente(DURACION);
+    }
+
+    // Clicks en los 5 senderos
+    senderos.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.senderoIdx || "0");
+        irASlide(idx);
+      });
+    });
+
+    // Pausa al hacer hover o focus en senderos o CTA
+    const zonasPausa = [navSenderos, elCta].filter(Boolean) as HTMLElement[];
+    zonasPausa.forEach((zona) => {
+      zona.addEventListener("mouseenter", () => {
+        pausadoPorHover = true;
+        actualizarEstadoPausa();
+      });
+      zona.addEventListener("mouseleave", () => {
+        pausadoPorHover = false;
+        actualizarEstadoPausa();
+      });
+      zona.addEventListener("focusin", () => {
+        pausadoPorFocus = true;
+        actualizarEstadoPausa();
+      });
+      zona.addEventListener("focusout", () => {
+        pausadoPorFocus = zonasPausa.some((z) => z.contains(document.activeElement));
+        actualizarEstadoPausa();
+      });
+    });
+
+    // Pausa cuando la pestaña queda oculta
+    document.addEventListener("visibilitychange", () => {
+      pausadoPorVisibilidad = document.hidden;
+      actualizarEstadoPausa();
+    });
+
+    // Teclado ArrowLeft / ArrowRight
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        irASlide(indiceActual + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        irASlide(indiceActual - 1);
+      }
+    });
+
+    // Swipe horizontal con pointer events (umbral 40 px)
+    let pointerInicioX: number | null = null;
+    let pointerInicioY: number | null = null;
+    root.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      pointerInicioX = e.clientX;
+      pointerInicioY = e.clientY;
+    });
+    root.addEventListener("pointerup", (e) => {
+      if (pointerInicioX === null || pointerInicioY === null) return;
+      const dx = e.clientX - pointerInicioX;
+      const dy = e.clientY - pointerInicioY;
+      pointerInicioX = null;
+      pointerInicioY = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) {
+          irASlide(indiceActual + 1);
+        } else {
+          irASlide(indiceActual - 1);
+        }
+      }
+    });
+    root.addEventListener("pointercancel", () => {
+      pointerInicioX = null;
+      pointerInicioY = null;
+    });
+
+    // Precarga suave de slides 2..5 tras load
+    window.addEventListener(
+      "load",
+      () => {
+        slides.slice(1).forEach((s) => {
+          const src = s.dataset.slideImagen;
+          if (!src) return;
+          const img = new Image();
+          img.src = src;
+        });
+      },
+      { once: true }
+    );
+
+    mediaReduce.addEventListener("change", (ev) => {
+      reduceMotion = ev.matches;
+      actualizarEstadoPausa();
+    });
+
+    // Arrancar autoplay inicial
+    actualizarEstadoPausa();
+    if (!estaPausado()) {
+      programarSiguiente(DURACION);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", inicializarHomeCarrusel);
+  inicializarHomeCarrusel();
+</script>
+
+<style>
+  .home-carrusel {
+    position: relative;
+    width: 100vw;
+    height: 100svh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #1c2b1e;
+    isolation: isolate;
+    touch-action: pan-y;
+  }
+
+  .home-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .home-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 1200ms;
+  }
+
+  .home-slide.activo {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 2;
+    transition:
+      opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
+  }
+
+  .home-slide-foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos-desktop, 50% 50%);
+    display: block;
+    transform: scale(1.08);
+    will-change: transform;
+    user-select: none;
+  }
+
+  .home-slide.activo .home-slide-foto {
+    animation: respirar 7200ms ease-out forwards;
+  }
+
+  .home-carrusel.pausado .home-slide.activo .home-slide-foto {
+    animation-play-state: paused;
+  }
+
+  @keyframes respirar {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .velo-modulo {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .home-slide-lomita {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    max-height: 13vh;
+    object-fit: cover;
+    object-position: top center;
+    z-index: 3;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .velo-lectura-global {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 62% 46% at 50% 48%,
+      rgba(12, 18, 14, 0.4) 0%,
+      rgba(12, 18, 14, 0) 72%
+    );
+  }
+
+  /* Marca superior izquierda (recorta limpiamente el cartel WARAIRA REPANO) */
+  .home-marca {
+    position: absolute;
+    top: calc(clamp(14px, 2vw, 28px) + env(safe-area-inset-top));
+    left: calc(clamp(14px, 2vw, 28px) + env(safe-area-inset-left));
+    height: clamp(46px, 6vw, 76px);
+    aspect-ratio: 2.38 / 1;
+    overflow: hidden;
+    z-index: 8;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
+  }
+
+  .home-marca-img {
+    width: 100%;
+    height: auto;
+    margin-top: -4%;
+    display: block;
+  }
+
+  /* Pila central */
+  .home-centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, calc(-50% - 3vh));
+    width: min(92vw, 980px);
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+    padding: 0 12px;
+  }
+
+  .home-eyebrow {
+    font-weight: 700;
+    font-size: clamp(11px, 1.05vw, 15px);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+
+  .home-titulo {
+    font-weight: 800;
+    font-size: clamp(40px, 6.4vw, 104px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin: 0.35em 0 0.3em;
+  }
+
+  .home-frase {
+    font-weight: 500;
+    font-size: clamp(16px, 1.6vw, 24px);
+    line-height: 1.35;
+    max-width: 34ch;
+    margin-bottom: 1.35em;
+  }
+
+  .home-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0.8em 1.6em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-weight: 700;
+    font-size: clamp(15px, 1.15vw, 18px);
+    line-height: 1.2;
+    text-decoration: none;
+    text-shadow: none;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.2);
+    transition:
+      transform 0.22s var(--ease-suave),
+      box-shadow 0.22s var(--ease-suave),
+      background-color 0.22s ease,
+      color 0.25s ease;
+  }
+
+  .home-cta:hover,
+  .home-cta:focus-visible {
+    background: rgba(255, 255, 255, 0.96);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 3px;
+  }
+
+  .home-cta-flecha {
+    flex-shrink: 0;
+    transition: transform 0.22s var(--ease-suave);
+  }
+
+  .home-cta:hover .home-cta-flecha {
+    transform: translateX(3px);
+  }
+
+  /* Indicadores «senderos» */
+  .home-senderos {
+    position: absolute;
+    left: 50%;
+    bottom: calc(clamp(56px, 9vh, 96px) + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(88vw, 900px);
+    z-index: 7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .home-sendero-movil-label {
+    display: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+  }
+
+  .home-senderos-fila {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .home-sendero-btn {
+    background: transparent;
+    border: none;
+    padding: 6px 0;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: left;
+    opacity: 0.65;
+    transition: opacity 0.26s ease;
+  }
+
+  .home-sendero-btn:hover,
+  .home-sendero-btn:focus-visible,
+  .home-sendero-btn.activo {
+    opacity: 1;
+    outline: none;
+  }
+
+  .home-sendero-btn:focus-visible .home-sendero-pista {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  }
+
+  .home-sendero-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .home-sendero-punto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid #ffffff;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  .home-sendero-etiqueta {
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  .home-sendero-pista {
+    position: relative;
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+  }
+
+  .home-sendero-progreso {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 999px;
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  .home-sendero-btn.activo .home-sendero-progreso {
+    animation: llenar-sendero 6000ms linear forwards;
+  }
+
+  .home-carrusel.pausado .home-sendero-btn.activo .home-sendero-progreso {
+    animation-play-state: paused;
+  }
+
+  @keyframes llenar-sendero {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Créditos discretos sobre la lomita */
+  .home-creditos {
+    position: absolute;
+    left: 50%;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 7;
+    width: min(92vw, 760px);
+    text-align: center;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .home-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Móvil vertical */
+  @media (max-width: 767px) and (orientation: portrait), (max-width: 520px) {
+    .home-slide-foto {
+      object-position: var(--pos-mobile, 50% 50%);
+    }
+
+    .home-marca {
+      height: 44px;
+    }
+
+    .home-centro {
+      padding: 0 calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));
+    }
+
+    .home-titulo {
+      max-width: 11ch;
+    }
+
+    .home-frase {
+      font-size: 17px;
+    }
+
+    .home-cta {
+      width: min(84vw, 340px);
+    }
+
+    .home-sendero-movil-label {
+      display: block;
+    }
+
+    .home-senderos-fila {
+      gap: 8px;
+    }
+
+    .home-sendero-encabezado {
+      justify-content: center;
+    }
+
+    .home-sendero-etiqueta {
+      display: none;
+    }
+
+    .home-creditos {
+      font-size: 11px;
+    }
+  }
+
+  /* Respeto estricto a prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .home-slide,
+    .home-slide.activo {
+      transition: none !important;
+    }
+
+    .home-slide-foto,
+    .home-slide.activo .home-slide-foto {
+      animation: none !important;
+      transform: scale(1) !important;
+    }
+
+    .home-sendero-btn.activo .home-sendero-progreso {
+      animation: none !important;
+      transform: scaleX(1) !important;
+    }
+  }
+</style>
