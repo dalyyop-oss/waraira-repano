@@ -2105,9 +2105,9 @@ const te = tipografiaEditorial;
      CABEZAL FIJO SUPERIOR (TECHO ORIGINAL + LETRERO DE MADERA)
      ========================================================== */
   .mv-header {
-    position: sticky;
+    position: relative;
     top: 0;
-    z-index: 30;
+    z-index: 50;
     width: 100%;
   }
 
@@ -3377,11 +3377,6 @@ const te = tipografiaEditorial;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.24s ease;
-  }
-
-  .mv-header {
-    position: relative;
-    z-index: 50;
   }
 
   .mv-creditos-overlay {
