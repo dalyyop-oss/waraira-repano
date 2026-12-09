@@ -326,7 +326,7 @@ const DESECHOS_PAGINAS: PaginaNormativa[] = [
     <!-- ============================================================
          VISTA 0: PORTADA INTRODUCTORIA (PDF Pág. 67)
          ============================================================ -->
-    <div class="vista-panel activa" data-vista="intro">
+    <div class="vista-panel activa" data-vista="intro" data-bg="/fondos/bg-normativa.webp">
       <div class="tarjeta-svg-intro" style="left: 332px; top: 119px; width: 642.26px; height: 351.84px;">
         <img src="/elementos/svg/contenedor-normativa-intro.svg" alt="" class="fondo-svg-tarjeta" draggable="false" />
         <div class="contenido-sobre-svg">
@@ -353,7 +353,7 @@ const DESECHOS_PAGINAS: PaginaNormativa[] = [
     <!-- ============================================================
          VISTA 1: SEGURIDAD AMBIENTAL (PDF Págs. 68–71)
          ============================================================ -->
-    <div class="vista-panel" data-vista="seguridad-ambiental">
+    <div class="vista-panel" data-vista="seguridad-ambiental" data-bg="/fondos/bg-normativa-interno.webp">
       <img
         src="/elementos/svg/contenedor-seguridad-ambiental.svg"
         alt=""
@@ -419,7 +419,7 @@ const DESECHOS_PAGINAS: PaginaNormativa[] = [
     <!-- ============================================================
          VISTA 2: ACCESO Y HORARIOS (PDF Págs. 72–73)
          ============================================================ -->
-    <div class="vista-panel" data-vista="acceso-horarios">
+    <div class="vista-panel" data-vista="acceso-horarios" data-bg="/fondos/bg-normativa-interno.webp">
       <img
         src="/elementos/svg/contenedor-acceso-horarios.svg"
         alt=""
@@ -485,7 +485,7 @@ const DESECHOS_PAGINAS: PaginaNormativa[] = [
     <!-- ============================================================
          VISTA 3: SEGURIDAD DEL VISITANTE (PDF Págs. 74–77)
          ============================================================ -->
-    <div class="vista-panel" data-vista="seguridad-visitante">
+    <div class="vista-panel" data-vista="seguridad-visitante" data-bg="/fondos/bg-normativa-interno.webp">
       <img
         src="/elementos/svg/contenedor-seguridad-visitante.svg"
         alt=""
@@ -551,7 +551,7 @@ const DESECHOS_PAGINAS: PaginaNormativa[] = [
     <!-- ============================================================
          VISTA 4: MANEJO DE DESECHOS (PDF Págs. 78–79)
          ============================================================ -->
-    <div class="vista-panel" data-vista="manejo-desechos">
+    <div class="vista-panel" data-vista="manejo-desechos" data-bg="/fondos/bg-normativa-interno.webp">
       <img
         src="/elementos/svg/contenedor-manejo-desechos.svg"
         alt=""
@@ -617,22 +617,86 @@ const DESECHOS_PAGINAS: PaginaNormativa[] = [
 </section>
 
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
+  function inicializarModuloNormativa() {
     const modulos = document.querySelectorAll<HTMLElement>(".modulo-normativa");
 
     modulos.forEach((root) => {
+      if (root.dataset.inicializado === "1") return;
+      root.dataset.inicializado = "1";
+
+      const imgFondoActual = root.querySelector<HTMLImageElement>(".foto-fondo-actual");
+      const imgFondoAnterior = root.querySelector<HTMLImageElement>(".foto-fondo-anterior");
       const botonesLetrero = root.querySelectorAll<HTMLButtonElement>("[data-vista-target]");
       const vistas = root.querySelectorAll<HTMLElement>(".vista-panel[data-vista]");
       const helechos = root.querySelectorAll<HTMLImageElement>(".helecho-derecha[data-helecho-vista]");
 
+      const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const cacheFondos = new Map<string, HTMLImageElement>();
+      const precargarFondo = (url: string): HTMLImageElement => {
+        let cached = cacheFondos.get(url);
+        if (!cached) {
+          cached = new Image();
+          cached.src = url;
+          cacheFondos.set(url, cached);
+        }
+        return cached;
+      };
+      vistas.forEach((v) => {
+        const bg = v.dataset.bg;
+        if (bg) precargarFondo(bg);
+      });
+
+      let tokenFondo = 0;
+      const cambiarFondoSuave = (nuevoBg: string) => {
+        if (!imgFondoActual || imgFondoActual.getAttribute("src") === nuevoBg) return;
+        const tokenActual = ++tokenFondo;
+        const anteriorSrc = imgFondoActual.getAttribute("src") || nuevoBg;
+        if (imgFondoAnterior) {
+          imgFondoAnterior.src = anteriorSrc;
+        }
+
+        const cached = precargarFondo(nuevoBg);
+        const aplicarFade = () => {
+          if (tokenActual !== tokenFondo) return;
+          imgFondoActual.getAnimations().forEach((a) => a.cancel());
+          imgFondoActual.src = nuevoBg;
+          if (!reduceMotion()) {
+            imgFondoActual.animate(
+              [{ opacity: 0 }, { opacity: 1 }],
+              { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+            );
+          }
+        };
+
+        if (cached.complete && cached.naturalWidth > 0) {
+          aplicarFade();
+        } else {
+          const onDone = () => {
+            cached.removeEventListener("load", onDone);
+            cached.removeEventListener("error", onDone);
+            aplicarFade();
+          };
+          cached.addEventListener("load", onDone);
+          cached.addEventListener("error", onDone);
+        }
+      };
+
       function activarVista(id: string) {
-        vistas.forEach((v) => v.classList.toggle("activa", v.dataset.vista === id));
+        let bgDestino: string | undefined;
+        vistas.forEach((v) => {
+          const esActiva = v.dataset.vista === id;
+          v.classList.toggle("activa", esActiva);
+          if (esActiva) bgDestino = v.dataset.bg;
+        });
         botonesLetrero.forEach((btn) => {
           btn.classList.toggle("activo", btn.dataset.vistaTarget === id);
         });
         helechos.forEach((img) => {
           img.classList.toggle("activa", img.dataset.helechoVista === id);
         });
+        if (bgDestino) {
+          cambiarFondoSuave(bgDestino);
+        }
       }
 
       botonesLetrero.forEach((btn) => {
@@ -680,7 +744,10 @@ const DESECHOS_PAGINAS: PaginaNormativa[] = [
         }
       }
     });
-  });
+  }
+
+  document.addEventListener("DOMContentLoaded", inicializarModuloNormativa);
+  inicializarModuloNormativa();
 </script>
 
 <style>

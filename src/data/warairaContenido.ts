@@ -280,6 +280,7 @@ export const SECCIONES_WARAIRA: SeccionConfig[] = [
         inactivo: B + "madera-inactiva-seguridad-ambiental.svg",
         activo: B + "madera-activa-seguridad-ambiental.svg",
         mostrarTexto: true,
+        fondo: "/fondos/bg-normativa-interno.webp",
       },
       {
         id: "acceso-horarios",
@@ -287,6 +288,7 @@ export const SECCIONES_WARAIRA: SeccionConfig[] = [
         inactivo: B + "madera-inactiva-acceso-horarios.svg",
         activo: B + "madera-activa-acceso-horarios.svg",
         mostrarTexto: true,
+        fondo: "/fondos/bg-normativa-interno.webp",
       },
       {
         id: "seguridad-visitante",
@@ -294,6 +296,7 @@ export const SECCIONES_WARAIRA: SeccionConfig[] = [
         inactivo: B + "madera-inactiva-seguridad-visitante.svg",
         activo: B + "madera-activa-seguridad-visitante.svg",
         mostrarTexto: true,
+        fondo: "/fondos/bg-normativa-interno.webp",
       },
       {
         id: "manejo-desechos",
@@ -301,6 +304,7 @@ export const SECCIONES_WARAIRA: SeccionConfig[] = [
         inactivo: B + "madera-inactiva-manejo-desechos.svg",
         activo: B + "madera-activa-manejo-desechos.svg",
         mostrarTexto: true,
+        fondo: "/fondos/bg-normativa-interno.webp",
       },
     ],
   },
