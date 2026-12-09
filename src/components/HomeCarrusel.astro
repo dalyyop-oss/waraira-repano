@@ -533,18 +533,18 @@ const slideInicial = SLIDES[0];
     margin: 0 0 0.55em;
   }
 
-  /* Cápsula de tamaño fijo inspirada en las cápsulas de hitos de los mapas (borde grueso de color + interior blanco) */
+  /* Cápsula compacta ajustada a "Explorar", inspirada en las cápsulas de hitos de los mapas (borde grueso de color + interior blanco) */
   .home-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    width: 390px;
+    width: auto;
     max-width: 90vw;
-    height: 64px;
-    padding: 0 22px;
+    height: 58px;
+    padding: 0 26px;
     border-radius: 999px;
-    border: 7px solid var(--cta-borde, #ff8f00);
+    border: 10px solid var(--cta-borde, #ff8f00);
     background: #ffffff;
     font-weight: 700;
     font-size: 17px;
@@ -627,10 +627,10 @@ const slideInicial = SLIDES[0];
     }
 
     .home-cta {
-      width: min(88vw, 336px);
-      height: 56px;
-      border-width: 6px;
-      padding: 0 16px;
+      width: auto;
+      height: 52px;
+      border-width: 8px;
+      padding: 0 22px;
       font-size: 14.5px;
     }
 
