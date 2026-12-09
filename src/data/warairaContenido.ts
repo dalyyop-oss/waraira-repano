@@ -865,8 +865,8 @@ export const URGENCIAS_PAGINAS_MOVIL = [
 export const GOLPES_PAGINAS_MOVIL = [
   {
     svgSuperior: "/elementos/svg/contenedor-golpes-torcedura.svg",
-    iconX: 53.91,
-    iconY: 88.18,
+    iconX: 52.79,
+    iconY: 85.59,
     subtitulo: "Torcedura o Fractura de Tobillo / Pierna",
     lead: "El terreno irregular, las piedras sueltas y los desniveles del sendero pueden causar torceduras de tobillo o fracturas.",
     pasos: [
@@ -877,8 +877,8 @@ export const GOLPES_PAGINAS_MOVIL = [
   },
   {
     svgSuperior: "/elementos/svg/contenedor-golpes-cabeza.svg",
-    iconX: 53.91,
-    iconY: 88.18,
+    iconX: 51.91,
+    iconY: 85.18,
     subtitulo: "Caída con Golpe en la Cabeza",
     lead: "Un resbalón o tropezón en senderos empinados puede derivar en un impacto en la cabeza.",
     pasos: [
@@ -890,8 +890,8 @@ export const GOLPES_PAGINAS_MOVIL = [
   },
   {
     svgSuperior: "/elementos/svg/contenedor-golpes-cortes.svg",
-    iconX: 53.91,
-    iconY: 88.18,
+    iconX: 52.73,
+    iconY: 86.41,
     subtitulo: "Cortes y Heridas",
     lead: "Las rocas filosas o las caídas accidentales en el sendero pueden provocar heridas abiertas o cortes.",
     pasos: [
