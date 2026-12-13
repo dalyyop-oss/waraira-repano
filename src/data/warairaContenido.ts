@@ -762,7 +762,7 @@ export const PREPARA_PAGINAS_MOVIL = [
       { colX: 0, texto: "Avisar sobre tu salida" },
       { colX: 161.43, texto: "Llevar suficiente agua y comida" },
       { colX: 322.85, texto: "Llevar ropa ligera y abrigo." },
-      { colX: 484.23, texto: "Usar calzado cerrado." },
+      { colX: 484.23, texto: "Usar calzado deportivo cerrado." },
     ],
     lead: "Anticipa cualquier riesgo siguiendo nuestras recomendaciones de seguridad.",
   },
@@ -773,7 +773,7 @@ export const PREPARA_PAGINAS_MOVIL = [
     svgH: 203.75,
     colW: 152.31,
     cols: [
-      { colX: 0, texto: "Llevar protector solar." },
+      { colX: 0, texto: "Lleva un buen protector solar." },
       { colX: 161.43, texto: "Llevar repelente de insectos." },
       { colX: 322.85, texto: "Llevar silbato de emergencia." },
       { colX: 484.23, texto: "Llevar linterna." },
@@ -790,7 +790,7 @@ export const PREPARA_PAGINAS_MOVIL = [
     cols: [
       { colX: 0, texto: "Lleva tu celular con suficiente batería." },
       { colX: 217.9, texto: "Llevar mapa o screenshot de la ruta." },
-      { colX: 436.94, texto: "Lleva un bolso impermeable para proteger tus pertenencias de la lluvia." },
+      { colX: 436.94, texto: "Lleva un bolso de tela impermeable para proteger tus pertenencias de la lluvia." },
     ],
     lead: "Anticipa cualquier riesgo siguiendo nuestras recomendaciones prácticas de seguridad.",
   },
@@ -916,8 +916,8 @@ export const NIEBLA_PASOS_MOVIL = [
 
 export const INCENDIO_PAGINAS_MOVIL = [
   [
-    { num: "1.", texto: "Mantener la Calma" },
-    { num: "2.", texto: "Llama a los servicios de emergencia de la zona" },
+    { num: "1.", texto: "Mantener la Calma." },
+    { num: "2.", texto: "Llama a los servicios de emergencia de la zona." },
     { num: "3.", texto: "Desciende, no subas: busca rutas de descenso por senderos consolidados hacia la base o zonas bajas." },
     { num: "4.", texto: "Llama a un servicio de emergencias. Si no hay señal, muévete lentamente hacia una zona más alta para intentar capturar señal." },
   ],
