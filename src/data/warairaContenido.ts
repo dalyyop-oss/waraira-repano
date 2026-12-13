@@ -759,8 +759,8 @@ export const PREPARA_PAGINAS_MOVIL = [
     svgH: 203.75,
     colW: 152.31,
     cols: [
-      { colX: 0, texto: "Avisar sobre tu salida" },
-      { colX: 161.43, texto: "Llevar suficiente agua y comida" },
+      { colX: 0, texto: "Avisar sobre tu salida." },
+      { colX: 161.43, texto: "Llevar suficiente agua y comida." },
       { colX: 322.85, texto: "Llevar ropa ligera y abrigo." },
       { colX: 484.23, texto: "Usar calzado deportivo cerrado." },
     ],
