@@ -899,7 +899,7 @@ export const GOLPES_PAGINAS_MOVIL = [
     subtitulo: "Cortes y Heridas",
     lead: "Las rocas filosas o las caídas accidentales en el sendero pueden provocar heridas abiertas o cortes.",
     pasos: [
-      { num: "01", texto: "Lava la herida con agua limpia abundante y aplica antiséptico." },
+      { num: "01", texto: "Lava la herida con agua limpia y aplica antiséptico." },
       { num: "02", texto: "Presiona con una tela limpia para detener el sangrado." },
       { num: "03", texto: "Cubre con una venda o curita." },
       { num: "04", texto: "Si el sangrado no para o la herida es profunda ve a urgencias." },
@@ -911,7 +911,7 @@ export const NIEBLA_PASOS_MOVIL = [
   { num: "01", texto: "Si la niebla es tan densa que no ves el sendero, detente y espera." },
   { num: "02", texto: "Usa la linterna con luz blanca (no roja) para ver el suelo." },
   { num: "03", texto: "Sigue el sonido de una quebrada para orientarte (siempre bajan hacia la ciudad)." },
-  { num: "04", texto: "No corras, el riesgo de caer es muy alto con poca visibilidad." },
+  { num: "04", texto: "No corras, el riesgo de caer aumenta cuando hay poca visibilidad." },
 ];
 
 export const INCENDIO_PAGINAS_MOVIL = [
