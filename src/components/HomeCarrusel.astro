@@ -163,8 +163,8 @@ const slideInicial = SLIDES[0];
     ))}
   </div>
 
-  <!-- Capa 5B: Elementos decorativos inferiores de las esquinas de la sección naranja (solo activos en el slide naranja) -->
-  <div class="home-esquinas-naranja activo" id="home-esquinas-naranja" aria-hidden="true">
+  <!-- Capa 5B: Elementos decorativos inferiores de las esquinas por slide (naranja y azul) -->
+  <div class="home-esquinas-slide activo" data-esquinas-idx="0" aria-hidden="true">
     <img
       src="/elementos/rocas-esquina-izquierda.webp"
       alt=""
@@ -175,6 +175,21 @@ const slideInicial = SLIDES[0];
       src="/elementos/tronco-musgo-derecha.webp"
       alt=""
       class="home-esquina-der-naranja"
+      draggable="false"
+    />
+  </div>
+
+  <div class="home-esquinas-slide" data-esquinas-idx="1" aria-hidden="true">
+    <img
+      src="/elementos/hojas-izquierda-emergencias.webp"
+      alt=""
+      class="home-esquina-izq-azul"
+      draggable="false"
+    />
+    <img
+      src="/elementos/hojas-decorativas-derecha-emergencias.webp"
+      alt=""
+      class="home-esquina-der-azul"
       draggable="false"
     />
   </div>
@@ -278,7 +293,7 @@ const slideInicial = SLIDES[0];
     const DURACION = Number(root.dataset.duracion || "6000");
     const slides = Array.from(root.querySelectorAll<HTMLElement>(".home-slide"));
     const lomitas = Array.from(root.querySelectorAll<HTMLElement>(".home-slide-lomita"));
-    const esquinasNaranja = document.getElementById("home-esquinas-naranja");
+    const esquinasSlides = Array.from(root.querySelectorAll<HTMLElement>(".home-esquinas-slide"));
     const elFrase = document.getElementById("home-frase-activa");
     const elLive = document.getElementById("home-live-region");
     const overlayDesktop = document.getElementById("home-escenario-overlay");
@@ -353,7 +368,9 @@ const slideInicial = SLIDES[0];
         lomita.classList.toggle("activo", i === destino);
       });
 
-      esquinasNaranja?.classList.toggle("activo", destino === 0);
+      esquinasSlides.forEach((el) => {
+        el.classList.toggle("activo", Number(el.dataset.esquinasIdx) === destino);
+      });
 
       const slideActivo = slides[destino];
       const titulo = slideActivo.dataset.slideTitulo || "";
@@ -740,8 +757,8 @@ const slideInicial = SLIDES[0];
     opacity: 1;
   }
 
-  /* Capa 5B: Elementos decorativos inferiores de las esquinas en la sección naranja */
-  .home-esquinas-naranja {
+  /* Capa 5B: Elementos decorativos inferiores de las esquinas por slide */
+  .home-esquinas-slide {
     position: absolute;
     inset: 0;
     z-index: 20;
@@ -751,7 +768,7 @@ const slideInicial = SLIDES[0];
     transition: opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .home-esquinas-naranja.activo {
+  .home-esquinas-slide.activo {
     opacity: 1;
   }
 
@@ -772,6 +789,28 @@ const slideInicial = SLIDES[0];
     bottom: 0;
     width: calc(750px * var(--home-ui-scale, 1));
     height: calc(180px * var(--home-ui-scale, 1));
+    object-fit: contain;
+    object-position: right bottom;
+    display: block;
+  }
+
+  .home-esquina-izq-azul {
+    position: absolute;
+    left: calc(2px * var(--home-ui-scale, 1));
+    bottom: calc(-79px * var(--home-ui-scale, 1));
+    width: calc(222px * var(--home-ui-scale, 1));
+    height: calc(261px * var(--home-ui-scale, 1));
+    object-fit: contain;
+    object-position: left top;
+    display: block;
+  }
+
+  .home-esquina-der-azul {
+    position: absolute;
+    right: calc(-4px * var(--home-ui-scale, 1));
+    bottom: 0;
+    width: calc(494px * var(--home-ui-scale, 1));
+    height: calc(494px * var(--home-ui-scale, 1));
     object-fit: contain;
     object-position: right bottom;
     display: block;
@@ -1023,6 +1062,20 @@ const slideInicial = SLIDES[0];
 
     .home-esquina-der-naranja {
       width: 58vw;
+      height: auto;
+    }
+
+    .home-esquina-izq-azul {
+      left: 0;
+      bottom: -12vw;
+      width: 32vw;
+      height: auto;
+    }
+
+    .home-esquina-der-azul {
+      right: -2vw;
+      bottom: 0;
+      width: 46vw;
       height: auto;
     }
   }
