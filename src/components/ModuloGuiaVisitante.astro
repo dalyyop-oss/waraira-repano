@@ -518,7 +518,7 @@ const RUTAS_PARQUE: RutaParque[] = [
 
       <h1 class="titulo-detalle-ruta">{RUTAS_PARQUE[0].nombreDetalle}</h1>
 
-      <button type="button" class="btn-volver-rutas" aria-label="Volver a las rutas">
+      <button type="button" class="btn-volver-rutas" aria-label="Volver a las rutas" title="Volver a las rutas">
         <img
           src="/elementos/svg/boton-volver-rutas.svg"
           alt=""
@@ -526,7 +526,6 @@ const RUTAS_PARQUE: RutaParque[] = [
           class="svg-volver-rutas"
           draggable="false"
         />
-        <span class="texto-volver-rutas">Volver</span>
       </button>
 
       <!-- Métricas superiores -->
@@ -1522,16 +1521,14 @@ const RUTAS_PARQUE: RutaParque[] = [
 
   .btn-volver-rutas {
     position: absolute;
-    left: 1077px;
-    top: 119px;
-    width: 194px;
-    height: 79.93px;
-    padding: 16px 16px 0 56px;
+    left: 1156px;
+    top: 119.5px;
+    width: 115px;
+    height: 74.31px;
+    padding: 0;
     border: none;
     background: transparent;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
+    display: block;
     cursor: pointer;
     z-index: 26;
     transition: filter 0.16s ease;
@@ -1544,25 +1541,12 @@ const RUTAS_PARQUE: RutaParque[] = [
   .svg-volver-rutas {
     position: absolute;
     inset: 0;
-    width: 194px;
-    height: 79.93px;
+    width: 115px;
+    height: 74.31px;
     display: block;
     pointer-events: none;
     user-select: none;
     z-index: 0;
-  }
-
-  .texto-volver-rutas {
-    position: relative;
-    z-index: 1;
-    font-family: var(--fuente-principal);
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 24px;
-    color: #ffffff;
-    white-space: nowrap;
-    pointer-events: none;
-    user-select: none;
   }
 
   .icono-metrica {
