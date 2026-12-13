@@ -1,6 +1,12 @@
 ---
 export interface Props {
-  seccionActiva?: "quienes-somos" | "patrimonio-natural" | "guia-visitante" | "emergencias" | "normativa";
+  seccionActiva?:
+    | "quienes-somos"
+    | "patrimonio-natural"
+    | "guia-visitante"
+    | "emergencias"
+    | "normativa"
+    | "ninguna";
   modoSPA?: boolean;
 }
 
