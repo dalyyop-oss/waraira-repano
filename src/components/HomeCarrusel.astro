@@ -4,9 +4,10 @@ import VentanaCreditos from "./VentanaCreditos.astro";
 import { SECCIONES_WARAIRA, tipografiaEditorial } from "../data/warairaContenido";
 
 /**
- * Configuración centralizada de los 5 slides del Home («Cinco luces del Ávila»).
- * - Slide 2 («Gran diversidad natural.») usa el color azul/turquesa del Home conservando su foto y frase.
- * - Slide 3 («Senderos para explorar.») usa el color violeta del Home conservando su foto y frase.
+ * Configuración centralizada de los 3 slides del Home.
+ * - Slide 1 («Guardián y refugio natural de la ciudad.»): Naranja.
+ * - Slide 2 («Gran diversidad natural.»): Azul/turquesa.
+ * - Slide 3 («Senderos para explorar.»): Violeta.
  */
 interface HomeSlide {
   id: string;
@@ -62,30 +63,6 @@ const SLIDES: HomeSlide[] = [
     posMobile: "52% 55%",
     velo: VELO_VIOLETA,
     frase: tipografiaEditorial("Senderos para explorar."),
-  },
-  {
-    id: "emergencias",
-    titulo: "Emergencias y protocolos",
-    color: "#25a69a",
-    imagen: "/fotos/home/slide-4-emergencias.webp",
-    alt: "Neblina envolviendo la cumbre del Pico El Ávila al atardecer",
-    lomita: "/elementos/svg/lomita-emergencias.svg",
-    posDesktop: "40% 45%",
-    posMobile: "38% 45%",
-    velo: VELO_AZUL,
-    frase: tipografiaEditorial("Sube preparado, regresa seguro."),
-  },
-  {
-    id: "normativa",
-    titulo: "Conoce su normativa",
-    color: "#6856a0",
-    imagen: "/fotos/home/slide-5-normativa.webp",
-    alt: "Cunaguaro sobre una rama en el bosque protegido del Parque Nacional Waraira Repano",
-    lomita: "/elementos/svg/lomita-normativa.svg",
-    posDesktop: "32% 50%",
-    posMobile: "28% 50%",
-    velo: VELO_VIOLETA,
-    frase: tipografiaEditorial("Cuidarlo es tarea de todos."),
   },
 ];
 
