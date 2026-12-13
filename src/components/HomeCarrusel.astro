@@ -194,6 +194,21 @@ const slideInicial = SLIDES[0];
     />
   </div>
 
+  <div class="home-esquinas-slide" data-esquinas-idx="2" aria-hidden="true">
+    <img
+      src="/elementos/hojas-izquierda-normativa.webp"
+      alt=""
+      class="home-esquina-izq-violeta"
+      draggable="false"
+    />
+    <img
+      src="/elementos/helecho-normativas-intro.webp"
+      alt=""
+      class="home-esquina-der-violeta"
+      draggable="false"
+    />
+  </div>
+
   <!-- Capa 6 (Móvil vertical): Cabezal móvil exacto de módulos + tablero de madera sin tablitas + botón (i) -->
   <header class="home-mv-header" role="banner" aria-label="Navegación móvil Parque Nacional Waraira Repano">
     <nav class="home-mv-techo-tabs" aria-label="Secciones principales">
@@ -816,6 +831,28 @@ const slideInicial = SLIDES[0];
     display: block;
   }
 
+  .home-esquina-izq-violeta {
+    position: absolute;
+    left: calc(-3px * var(--home-ui-scale, 1));
+    bottom: calc(-1px * var(--home-ui-scale, 1));
+    width: calc(242px * var(--home-ui-scale, 1));
+    height: calc(249px * var(--home-ui-scale, 1));
+    object-fit: contain;
+    object-position: left bottom;
+    display: block;
+  }
+
+  .home-esquina-der-violeta {
+    position: absolute;
+    right: calc(-7px * var(--home-ui-scale, 1));
+    bottom: calc(-5px * var(--home-ui-scale, 1));
+    width: calc(305px * var(--home-ui-scale, 1));
+    height: calc(408px * var(--home-ui-scale, 1));
+    object-fit: contain;
+    object-position: right bottom;
+    display: block;
+  }
+
   /* Créditos discretos sobre la lomita */
   .home-creditos {
     position: absolute;
@@ -1076,6 +1113,20 @@ const slideInicial = SLIDES[0];
       right: -2vw;
       bottom: 0;
       width: 46vw;
+      height: auto;
+    }
+
+    .home-esquina-izq-violeta {
+      left: -1vw;
+      bottom: 0;
+      width: 34vw;
+      height: auto;
+    }
+
+    .home-esquina-der-violeta {
+      right: -2vw;
+      bottom: -1vw;
+      width: 38vw;
       height: auto;
     }
   }
