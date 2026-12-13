@@ -115,15 +115,16 @@ const { seccionActiva = "quienes-somos", modoSPA = false } = Astro.props;
     user-select: none;
   }
 
-  /* Barra izquierda (x=0..373.5, y=0..77) */
+  /* Barra izquierda (x=0..371, y=0..77) recortada exactamente por el arco de 42px de ¿Quiénes somos? */
   .barra-izquierda-cabezal {
     position: absolute;
     top: 0;
     left: 0;
-    width: 374px;
+    width: 372px;
     height: 77px;
     background: rgba(215, 215, 217, 0.85);
     backdrop-filter: blur(2px);
+    clip-path: path("M 0 0 L 329 0 L 329 35 A 42 42 0 0 0 371 77 L 0 77 Z");
     z-index: 1;
   }
 
