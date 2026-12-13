@@ -821,7 +821,7 @@ export const URGENCIAS_PAGINAS_MOVIL = [
     lead: "Subir senderos exigentes con sol directo puede provocar deshidratación severa y golpe de calor.",
     pasos: [
       { num: "01", texto: "Lleva a la persona a la sombra de inmediato." },
-      { num: "02", texto: "Dale agua en pequeños sorbos. No lo intentes si se encuentra inconsciente." },
+      { num: "02", texto: "Dale agua en pequeños sorbos. No lo intentes si no está consciente." },
       { num: "03", texto: "Humedece su piel con agua y abanícala." },
       { num: "04", texto: "Si no mejora o está inconsciente, llama al servicio de emergencias de inmediato." },
     ],
@@ -836,7 +836,7 @@ export const URGENCIAS_PAGINAS_MOVIL = [
       { num: "01", texto: "Saca a la persona del viento y la lluvia." },
       { num: "02", texto: "Quítale la ropa mojada y cúbrela con algo seco." },
       { num: "03", texto: "Comparte el calor corporal." },
-      { num: "04", texto: "Dale líquidos tibios si está consciente." },
+      { num: "04", texto: "Ofrece líquidos tibios si está consciente." },
     ],
   },
   {
