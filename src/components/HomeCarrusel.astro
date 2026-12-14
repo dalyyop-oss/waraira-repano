@@ -44,11 +44,11 @@ const SLIDES: HomeSlide[] = [
     id: "patrimonio-natural",
     titulo: "Patrimonio natural",
     color: "#25a69a",
-    imagen: "/fotos/home/slide-2-patrimonio.webp",
+    imagen: "/fotos/home/slide-2-patrimonio-prueba.webp",
     alt: "Paisaje montañoso de filas verdes y vegetación de altura en el Parque Nacional Waraira Repano",
     lomita: "/elementos/svg/lomita-emergencias.svg",
-    posDesktop: "50% 48%",
-    posMobile: "50% 50%",
+    posDesktop: "50% 2%",
+    posMobile: "50% 12%",
     velo: VELO_AZUL,
     frase: tipografiaEditorial("Gran diversidad natural."),
   },
@@ -355,6 +355,32 @@ const slideInicial = SLIDES[0];
       root.style.setProperty("--naranja-box-fs", `${Math.max(18, Math.min(boxH * 0.30, boxW * 0.072)).toFixed(1)}px`);
       root.style.setProperty("--naranja-box-eyebrow", `${Math.max(8.5, Math.min(boxH * 0.085, boxW * 0.022, 13.5)).toFixed(1)}px`);
 
+      // Geometría exacta de object-fit: cover para la foto azul 1024x680 (slide-2-patrimonio-prueba.webp)
+      const aImgW = 1024;
+      const aImgH = 680;
+      const aObjPosY = esMovil ? 0.12 : 0.02;
+      const aScale = Math.max(vw / aImgW, vh / aImgH);
+      const aDispW = aImgW * aScale;
+      const aDispH = aImgH * aScale;
+      const aOffX = 0.5 * (vw - aDispW);
+      const aOffY = aObjPosY * (vh - aDispH);
+
+      // Caja azul/turquesa visible sobre la fila montañosa: x=22.5%..77.4%, y=12.9%..31.0%
+      const aLeft = aOffX + 0.225 * aDispW;
+      const aRight = aOffX + 0.774 * aDispW;
+      const aTop = aOffY + 0.129 * aDispH;
+      const aBottom = aOffY + 0.31 * aDispH;
+      const aBoxW = Math.max(220, Math.min(vw * 0.90, aRight - aLeft));
+      const aBoxH = Math.max(76, aBottom - aTop);
+      const aCenterX = esMovil ? vw * 0.5 : (aLeft + aRight) * 0.5;
+      const aCenterY = aTop + aBoxH * 0.53;
+
+      root.style.setProperty("--azul-box-x", `${aCenterX.toFixed(1)}px`);
+      root.style.setProperty("--azul-box-y", `${aCenterY.toFixed(1)}px`);
+      root.style.setProperty("--azul-box-w", `${(aBoxW * 0.88).toFixed(1)}px`);
+      root.style.setProperty("--azul-box-fs", `${Math.max(18, Math.min(aBoxH * 0.31, aBoxW * 0.074)).toFixed(1)}px`);
+      root.style.setProperty("--azul-box-eyebrow", `${Math.max(8.5, Math.min(aBoxH * 0.085, aBoxW * 0.022, 13.5)).toFixed(1)}px`);
+
       // Geometría exacta de object-fit: cover para la foto violeta 1024x680 (slide-3-guia-prueba.webp)
       const vImgW = 1024;
       const vImgH = 680;
@@ -445,6 +471,7 @@ const slideInicial = SLIDES[0];
       });
 
       elCentro?.classList.toggle("en-contenedor-naranja", destino === 0);
+      elCentro?.classList.toggle("en-contenedor-azul", destino === 1);
       elCentro?.classList.toggle("en-contenedor-violeta", destino === 2);
 
       const slideActivo = slides[destino];
@@ -746,6 +773,26 @@ const slideInicial = SLIDES[0];
     font-size: var(--naranja-box-fs, 48px);
     line-height: 1.08;
     max-width: 17ch;
+  }
+
+  /* Posición de prueba para encajar el texto exactamente dentro del contenedor azul del slide 2 */
+  .home-centro.en-contenedor-azul {
+    top: var(--azul-box-y, 30%);
+    left: var(--azul-box-x, 50%);
+    width: var(--azul-box-w, 48vw);
+    padding: 0 8px;
+    text-shadow: 0 2px 10px rgba(14, 82, 76, 0.30);
+  }
+
+  .home-centro.en-contenedor-azul .home-eyebrow {
+    font-size: var(--azul-box-eyebrow, 12px);
+    margin-bottom: 0.45em;
+  }
+
+  .home-centro.en-contenedor-azul .home-frase {
+    font-size: var(--azul-box-fs, 48px);
+    line-height: 1.08;
+    max-width: 16ch;
   }
 
   /* Posición de prueba para encajar el texto exactamente dentro del contenedor violeta del slide 3 */
@@ -1197,6 +1244,18 @@ const slideInicial = SLIDES[0];
     .home-centro.en-contenedor-naranja .home-frase {
       font-size: var(--naranja-box-fs, 26px);
       max-width: 16ch;
+    }
+
+    .home-centro.en-contenedor-azul {
+      top: var(--azul-box-y, 22%);
+      left: var(--azul-box-x, 50%);
+      width: min(86vw, var(--azul-box-w, 86vw));
+      padding: 0 8px;
+    }
+
+    .home-centro.en-contenedor-azul .home-frase {
+      font-size: var(--azul-box-fs, 25px);
+      max-width: 15ch;
     }
 
     .home-centro.en-contenedor-violeta {
