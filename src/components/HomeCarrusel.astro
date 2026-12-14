@@ -32,7 +32,7 @@ const SLIDES: HomeSlide[] = [
     id: "quienes-somos",
     titulo: "¿Quiénes somos?",
     color: "#ff8f00",
-    imagen: "/fotos/home/slide-1-quienes-somos-prueba.webp",
+    imagen: "/fotos/home/slide-1-quienes-somos.webp",
     alt: "Vista de la Silla de Caracas elevándose sobre la ciudad desde el Parque Nacional Waraira Repano",
     lomita: "/elementos/svg/lomita-quienes-somos.svg",
     posDesktop: "50% 8%",
@@ -44,7 +44,7 @@ const SLIDES: HomeSlide[] = [
     id: "patrimonio-natural",
     titulo: "Patrimonio natural",
     color: "#25a69a",
-    imagen: "/fotos/home/slide-2-patrimonio-prueba.webp",
+    imagen: "/fotos/home/slide-2-patrimonio.webp",
     alt: "Paisaje montañoso de filas verdes y vegetación de altura en el Parque Nacional Waraira Repano",
     lomita: "/elementos/svg/lomita-emergencias.svg",
     posDesktop: "50% 2%",
@@ -56,7 +56,7 @@ const SLIDES: HomeSlide[] = [
     id: "guia-visitante",
     titulo: "Guía del visitante",
     color: "#6856a0",
-    imagen: "/fotos/home/slide-3-guia-prueba.webp",
+    imagen: "/fotos/home/slide-3-guia.webp",
     alt: "Excursionistas y carpas en zona de acampada rodeada de formaciones rocosas del Waraira Repano",
     lomita: "/elementos/svg/lomita-normativa.svg",
     posDesktop: "50% 2%",
@@ -321,7 +321,7 @@ const slideInicial = SLIDES[0];
     const mvBtnCerrar = document.getElementById("home-mv-creditos-cerrar");
 
     // Escala proporcional exacta del cabezal 1400px en escritorio / horizontal
-    // y cálculo exacto del centro del contenedor naranja integrado en slide-1-quienes-somos-prueba.webp (1024×940)
+    // y cálculo exacto de los contenedores de color integrados en cada slide del Home
     function ajustarEscalaCabezal() {
       const vw = document.documentElement.clientWidth || window.innerWidth || 1400;
       const vh = root.clientHeight || window.innerHeight || 650;
@@ -355,7 +355,7 @@ const slideInicial = SLIDES[0];
       root.style.setProperty("--naranja-box-fs", `${Math.max(18, Math.min(boxH * 0.30, boxW * 0.072)).toFixed(1)}px`);
       root.style.setProperty("--naranja-box-eyebrow", `${Math.max(8.5, Math.min(boxH * 0.085, boxW * 0.022, 13.5)).toFixed(1)}px`);
 
-      // Geometría exacta de object-fit: cover para la foto azul 1024x680 (slide-2-patrimonio-prueba.webp)
+      // Geometría exacta de object-fit: cover para el slide azul 1024x680 (slide-2-patrimonio.webp)
       const aImgW = 1024;
       const aImgH = 680;
       const aObjPosY = esMovil ? 0.12 : 0.02;
@@ -381,7 +381,7 @@ const slideInicial = SLIDES[0];
       root.style.setProperty("--azul-box-fs", `${Math.max(18, Math.min(aBoxH * 0.31, aBoxW * 0.074)).toFixed(1)}px`);
       root.style.setProperty("--azul-box-eyebrow", `${Math.max(8.5, Math.min(aBoxH * 0.085, aBoxW * 0.022, 13.5)).toFixed(1)}px`);
 
-      // Geometría exacta de object-fit: cover para la foto violeta 1024x680 (slide-3-guia-prueba.webp)
+      // Geometría exacta de object-fit: cover para el slide violeta 1024x680 (slide-3-guia.webp)
       const vImgW = 1024;
       const vImgH = 680;
       const vObjPosX = esMovil ? 0.48 : 0.50;
@@ -755,7 +755,7 @@ const slideInicial = SLIDES[0];
     margin: 0;
   }
 
-  /* Posición de prueba para encajar el texto exactamente dentro del contenedor naranja del slide 1 */
+  /* Encaje exacto del texto dentro del contenedor naranja del slide 1 */
   .home-centro.en-contenedor-naranja {
     top: var(--naranja-box-y, 33%);
     left: var(--naranja-box-x, 50%);
@@ -775,7 +775,7 @@ const slideInicial = SLIDES[0];
     max-width: 17ch;
   }
 
-  /* Posición de prueba para encajar el texto exactamente dentro del contenedor azul del slide 2 */
+  /* Encaje exacto del texto dentro del contenedor azul del slide 2 */
   .home-centro.en-contenedor-azul {
     top: var(--azul-box-y, 30%);
     left: var(--azul-box-x, 50%);
@@ -795,7 +795,7 @@ const slideInicial = SLIDES[0];
     max-width: 16ch;
   }
 
-  /* Posición de prueba para encajar el texto exactamente dentro del contenedor violeta del slide 3 */
+  /* Encaje exacto del texto dentro del contenedor violeta del slide 3 */
   .home-centro.en-contenedor-violeta {
     top: var(--violeta-box-y, 30%);
     left: var(--violeta-box-x, 47%);
